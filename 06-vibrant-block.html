@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BLOX - Vibrant Block UI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom Fonts & Animations */
+        @import url('https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,700&family=Work+Sans:wght@900&display=swap');
+
+        :root {
+            --neon-green: #39FF14;
+            --neon-purple: #BF00FF;
+            --neon-pink: #FF1493;
+            --neon-cyan: #00FFFF;
+            --dark: #1a1a1a;
+        }
+
+        body {
+            font-family: 'Space Mono', monospace;
+            background-color: #f0f0f0;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .brand {
+            font-family: 'Work Sans', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: -1px;
+        }
+
+        /* Brutalist Block Styles */
+        .block-card {
+            border: 4px solid black;
+            box-shadow: 8px 8px 0px 0px black;
+            transition: all 0.2s ease;
+        }
+
+        .block-card:hover {
+            transform: translate(-4px, -4px);
+            box-shadow: 12px 12px 0px 0px black;
+        }
+
+        .block-card:active {
+            transform: translate(4px, 4px);
+            box-shadow: 0px 0px 0px 0px black;
+        }
+
+        .bg-pattern {
+            background-image: radial-gradient(black 15%, transparent 16%), radial-gradient(black 15%, transparent 16%);
+            background-size: 20px 20px;
+            background-position: 0 0, 10px 10px;
+            opacity: 0.1;
+        }
+
+        /* Marquee Animation */
+        .marquee-container {
+            overflow: hidden;
+            white-space: nowrap;
+        }
+        
+        .marquee-content {
+            display: inline-block;
+            animation: marquee 20s linear infinite;
+        }
+
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .text-stroke {
+            -webkit-text-stroke: 2px black;
+            color: transparent;
+        }
+    </style>
+</head>
+<body class="text-black bg-[#fafafa]">
+
+    <!-- Scrolling Marquee Header -->
+    <div class="bg-[#39FF14] border-b-4 border-black py-3 marquee-container font-bold text-xl sticky top-0 z-50">
+        <div class="marquee-content">
+            LAUNCH YOUR CREATIVITY • BUILD BOLDER • NO COMPROMISE • LAUNCH YOUR CREATIVITY • BUILD BOLDER • NO COMPROMISE • LAUNCH YOUR CREATIVITY • BUILD BOLDER • NO COMPROMISE •
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="max-w-7xl mx-auto px-6 py-8 flex justify-between items-center relative z-10">
+        <div class="brand text-4xl font-black italic tracking-tighter bg-white border-4 border-black px-4 py-1 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+            BLOX.
+        </div>
+        <div class="hidden md:flex gap-6">
+            <a href="#" class="font-bold hover:underline decoration-4 decoration-[#FF1493] underline-offset-4">Manifesto</a>
+            <a href="#" class="font-bold hover:underline decoration-4 decoration-[#00FFFF] underline-offset-4">Pricing</a>
+            <button class="bg-[#BF00FF] text-white font-bold border-4 border-black px-6 py-2 shadow-[4px_4px_0px_0px_black] hover:-translate-y-1 hover:shadow-[6px_6px_0px_0px_black] transition-all">
+                GET ACCESS
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative pt-12 pb-24 px-6 overflow-hidden">
+        <div class="absolute inset-0 bg-pattern z-0"></div>
+        
+        <!-- Floating Shapes -->
+        <div class="absolute top-10 left-10 w-24 h-24 bg-[#00FFFF] border-4 border-black rounded-full animate-bounce delay-100 z-0 opacity-80"></div>
+        <div class="absolute bottom-20 right-10 w-32 h-32 bg-[#FF1493] border-4 border-black transform rotate-12 z-0 opacity-80"></div>
+
+        <div class="max-w-5xl mx-auto text-center relative z-10">
+            <h1 class="text-6xl md:text-8xl font-black mb-8 leading-none">
+                BUILD <span class="bg-[#39FF14] px-4">LOUD</span>.<br>
+                <span class="text-stroke">SHIP</span> FAST.
+            </h1>
+            <p class="text-xl md:text-2xl font-bold bg-white border-4 border-black p-6 inline-block shadow-[8px_8px_0px_0px_#BF00FF] mb-12 max-w-2xl mx-auto">
+                The anti-boring platform for creators who refuse to whisper. Drag, drop, and dominate the viewport.
+            </p>
+            <div class="flex flex-col md:flex-row justify-center gap-6">
+                <button class="text-2xl font-black bg-[#FF1493] text-white border-4 border-black px-10 py-5 block-card">
+                    START BUILDING
+                </button>
+                <button class="text-2xl font-black bg-white text-black border-4 border-black px-10 py-5 block-card">
+                    VIEW DEMO
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Features Section -->
+    <section class="bg-black py-24 border-y-4 border-black">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="text-[#39FF14] text-5xl font-black mb-16 text-center">WHY CHOOSE VIOLENCE?</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+                <!-- Feature 1 -->
+                <div class="bg-white border-4 border-[#00FFFF] p-8 shadow-[12px_12px_0px_0px_#00FFFF] hover:shadow-[16px_16px_0px_0px_#00FFFF] transition-all">
+                    <div class="bg-black w-16 h-16 mb-6 flex items-center justify-center border-4 border-[#00FFFF]">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-[#00FFFF]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+                            <path stroke-linecap="square" stroke-linejoin="miter" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-3xl font-bold mb-4">EXTREME SPEED</h3>
+                    <p class="font-bold text-gray-800">No bloat. No spinners. Just raw HTML output that loads faster than you can blink.</p>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="bg-[#BF00FF] border-4 border-white p-8 shadow-[12px_12px_0px_0px_white] hover:shadow-[16px_16px_0px_0px_white] transition-all text-white">
+                    <div class="bg-white w-16 h-16 mb-6 flex items-center justify-center border-4 border-black">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-black" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+                            <path stroke-linecap="square" stroke-linejoin="miter" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-3xl font-bold mb-4">TOTAL CHAOS</h3>
+                    <p class="font-bold">Break the grid. Overlap elements. Use aggressive colors. We don't police your bad taste.</p>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="bg-[#39FF14] border-4 border-black p-8 shadow-[12px_12px_0px_0px_black] hover:shadow-[16px_16px_0px_0px_black] transition-all">
+                    <div class="bg-black w-16 h-16 mb-6 flex items-center justify-center border-4 border-white">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+                            <path stroke-linecap="square" stroke-linejoin="miter" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-3xl font-bold mb-4">LOCKED IN</h3>
+                    <p class="font-bold text-gray-900">Enterprise grade security with a punk rock attitude. Your data is safe in the pit.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Big CTA -->
+    <section class="py-24 px-6 bg-[#00FFFF] text-center relative overflow-hidden">
+        <div class="max-w-4xl mx-auto relative z-10">
+            <h2 class="text-6xl md:text-7xl font-black mb-8 leading-tight">READY TO MAKE SOME NOISE?</h2>
+            <button class="text-2xl md:text-4xl font-black bg-white text-black border-4 border-black px-12 py-8 shadow-[16px_16px_0px_0px_rgba(0,0,0,1)] hover:shadow-[20px_20px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-1 transition-all">
+                GET THE BETA ->
+            </button>
+        </div>
+        <!-- Decorative Shapes -->
+        <div class="absolute top-0 left-0 w-full h-4 bg-black"></div>
+        <div class="absolute bottom-0 left-0 w-full h-4 bg-black"></div>
+        <div class="absolute top-1/2 left-10 w-48 h-48 bg-[#FF1493] rounded-full mix-blend-multiply opacity-50 animate-pulse"></div>
+        <div class="absolute top-1/2 right-10 w-64 h-64 bg-[#39FF14] rotate-45 border-4 border-black opacity-30"></div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black text-white pt-16 pb-8 border-t-4 border-white">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+            <div class="col-span-1 md:col-span-2">
+                <div class="text-4xl font-black italic mb-6">BLOX.</div>
+                <p class="font-bold text-gray-400 max-w-md">The brutalist design system for developers who drink too much espresso and hate rounded corners.</p>
+            </div>
+            <div>
+                <h4 class="font-bold text-[#39FF14] mb-4 text-xl">PRODUCT</h4>
+                <ul class="space-y-2 font-mono">
+                    <li><a href="#" class="hover:text-[#00FFFF] hover:underline decoration-2">Features</a></li>
+                    <li><a href="#" class="hover:text-[#00FFFF] hover:underline decoration-2">Pricing</a></li>
+                    <li><a href="#" class="hover:text-[#00FFFF] hover:underline decoration-2">Roadmap</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold text-[#FF1493] mb-4 text-xl">LEGAL</h4>
+                <ul class="space-y-2 font-mono">
+                    <li><a href="#" class="hover:text-[#00FFFF] hover:underline decoration-2">Privacy</a></li>
+                    <li><a href="#" class="hover:text-[#00FFFF] hover:underline decoration-2">Terms</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="text-center font-mono text-gray-500 border-t border-gray-800 pt-8">
+            &copy; 2026 BLOX INC. ALL RIGHTS RESERVED. NO REFUNDS.
+        </div>
+    </footer>
+
+</body>
+</html>

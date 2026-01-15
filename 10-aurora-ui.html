@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumina - Aurora UI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700&display=swap');
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: #0f172a;
+            color: white;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        .aurora-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+            background: #0f172a;
+        }
+
+        .blob {
+            position: absolute;
+            filter: blur(80px);
+            opacity: 0.8;
+            border-radius: 50%;
+            animation: move 20s infinite alternate;
+        }
+
+        .blob-1 {
+            top: -10%;
+            left: -10%;
+            width: 50vw;
+            height: 50vw;
+            background: #4f46e5;
+            animation-duration: 25s;
+        }
+
+        .blob-2 {
+            bottom: -10%;
+            right: -10%;
+            width: 50vw;
+            height: 50vw;
+            background: #ec4899;
+            animation-duration: 30s;
+            animation-delay: -5s;
+        }
+
+        .blob-3 {
+            top: 40%;
+            left: 40%;
+            width: 40vw;
+            height: 40vw;
+            background: #06b6d4;
+            animation-duration: 35s;
+            animation-delay: -10s;
+        }
+
+        @keyframes move {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(100px, 50px) scale(1.1); }
+        }
+
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .glass-btn {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .glass-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+        }
+
+        .text-glow {
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+        }
+
+        .gradient-text {
+            background: linear-gradient(to right, #67e8f9, #e879f9);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+    </style>
+</head>
+<body class="selection:bg-pink-500 selection:text-white">
+
+    <div class="aurora-container">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <nav class="fixed w-full z-50 border-b border-white/10 bg-slate-900/10 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex justify-between items-center">
+            <div class="text-2xl font-bold tracking-widest text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-pink-500">
+                LUMINA
+            </div>
+            <div class="hidden md:flex gap-8 text-sm font-medium text-slate-300">
+                <a href="#" class="hover:text-white transition-colors">Platform</a>
+                <a href="#" class="hover:text-white transition-colors">Solutions</a>
+                <a href="#" class="hover:text-white transition-colors">Pricing</a>
+            </div>
+            <button class="glass-btn px-6 py-2 rounded-full text-sm font-bold tracking-wide">
+                Connect Wallet
+            </button>
+        </div>
+    </nav>
+
+    <header class="relative min-h-screen flex items-center justify-center pt-20 px-6">
+        <div class="max-w-5xl mx-auto text-center z-10">
+            <h1 class="text-6xl md:text-8xl font-bold mb-8 leading-tight tracking-tight text-glow">
+                The future is <br>
+                <span class="gradient-text">ethereal.</span>
+            </h1>
+            <p class="text-xl md:text-2xl text-slate-300 mb-12 max-w-2xl mx-auto font-light leading-relaxed">
+                Experience cloud storage that feels lighter than air. 
+                Secure, decentralized, and beautifully simple.
+            </p>
+            <div class="flex flex-col md:flex-row justify-center gap-6">
+                <button class="bg-white text-slate-900 px-10 py-4 rounded-full font-bold text-lg hover:shadow-[0_0_30px_rgba(255,255,255,0.3)] transition-shadow">
+                    Get Started
+                </button>
+                <button class="glass-btn px-10 py-4 rounded-full font-bold text-lg">
+                    Explore Mesh
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <section class="py-32 px-6">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="glass-panel p-10 rounded-3xl hover:bg-white/10 transition-colors duration-500">
+                <div class="w-14 h-14 rounded-full bg-gradient-to-br from-cyan-400 to-blue-600 mb-6 flex items-center justify-center text-2xl shadow-lg">
+                    🔮
+                </div>
+                <h3 class="text-2xl font-bold mb-4">Fluid Sync</h3>
+                <p class="text-slate-400 leading-relaxed">
+                    Data flows between devices like water. No conflicts, just seamless liquid integration.
+                </p>
+            </div>
+
+            <div class="glass-panel p-10 rounded-3xl hover:bg-white/10 transition-colors duration-500">
+                <div class="w-14 h-14 rounded-full bg-gradient-to-br from-purple-500 to-pink-600 mb-6 flex items-center justify-center text-2xl shadow-lg">
+                    ✨
+                </div>
+                <h3 class="text-2xl font-bold mb-4">Crystal Clear</h3>
+                <p class="text-slate-400 leading-relaxed">
+                    Zero compression storage means your memories stay as sharp as the moment they happened.
+                </p>
+            </div>
+
+            <div class="glass-panel p-10 rounded-3xl hover:bg-white/10 transition-colors duration-500">
+                <div class="w-14 h-14 rounded-full bg-gradient-to-br from-emerald-400 to-cyan-500 mb-6 flex items-center justify-center text-2xl shadow-lg">
+                    🛡️
+                </div>
+                <h3 class="text-2xl font-bold mb-4">Invisible Shield</h3>
+                <p class="text-slate-400 leading-relaxed">
+                    Military-grade encryption wrapped in a beautiful interface. Security doesn't have to be ugly.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6">
+        <div class="max-w-4xl mx-auto glass-panel rounded-[3rem] p-12 md:p-20 text-center relative overflow-hidden">
+            <div class="relative z-10">
+                <h2 class="text-4xl md:text-5xl font-bold mb-8">Ready to ascend?</h2>
+                <p class="text-slate-300 mb-10 text-lg">Join 10,000+ users floating in the Lumina cloud.</p>
+                <form class="flex flex-col md:flex-row gap-4 max-w-lg mx-auto">
+                    <input type="email" placeholder="enter@email.com" class="flex-1 bg-white/10 border border-white/20 rounded-full px-8 py-4 text-white placeholder-white/50 focus:outline-none focus:bg-white/20 transition-all backdrop-blur-sm">
+                    <button type="button" class="bg-gradient-to-r from-cyan-500 to-blue-600 text-white px-8 py-4 rounded-full font-bold hover:shadow-lg transition-all">
+                        Join Waitlist
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-12 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center text-slate-500 text-sm">
+            <div class="mb-4 md:mb-0">
+                &copy; 2026 LUMINA LABS
+            </div>
+            <div class="flex gap-6">
+                <a href="#" class="hover:text-white transition-colors">Privacy</a>
+                <a href="#" class="hover:text-white transition-colors">Terms</a>
+                <a href="#" class="hover:text-white transition-colors">Twitter</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

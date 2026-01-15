@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parallax Storytelling | The Journey</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Lato', sans-serif; background: #000; color: #fff; }
+        h1, h2, h3 { font-family: 'Cinzel', serif; }
+        
+        .parallax-section {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+
+        .bg-1 { background-image: url('https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?ixlib=rb-4.0.3&auto=format&fit=crop&w=2074&q=80'); }
+        .bg-2 { background-image: url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80'); }
+        .bg-3 { background-image: url('https://images.unsplash.com/photo-1519681393798-38e43269d877?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80'); }
+
+        .content-card {
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(8px);
+            padding: 3rem;
+            max-width: 600px;
+            border-left: 2px solid #d4af37;
+            opacity: 0;
+            transform: translateY(50px);
+            animation: fadeUp 1s forwards;
+        }
+
+        @keyframes fadeUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .sticky-text {
+            position: sticky;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 10;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+
+    <div class="parallax-section bg-1">
+        <div class="absolute inset-0 bg-black/30"></div>
+        <div class="text-center z-10 px-4">
+            <p class="text-sm tracking-[0.3em] uppercase mb-4 text-gray-300">The Collection 2024</p>
+            <h1 class="text-6xl md:text-8xl mb-6 text-white drop-shadow-2xl">ETHEREAL</h1>
+            <p class="text-lg font-light tracking-wide max-w-xl mx-auto text-gray-200">
+                A journey through silence, mist, and memory.
+            </p>
+        </div>
+        <div class="scroll-indicator text-white/70">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
+        </div>
+    </div>
+
+    <section class="min-h-screen bg-[#0a0a0a] flex items-center relative z-20">
+        <div class="container mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+            <div class="order-2 md:order-1">
+                <div class="h-[600px] bg-[url('https://images.unsplash.com/photo-1504198266287-1659872e6590?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80')] bg-cover bg-center grayscale hover:grayscale-0 transition-all duration-1000 ease-in-out"></div>
+            </div>
+            <div class="order-1 md:order-2 space-y-8 p-8 sticky top-32">
+                <span class="text-[#d4af37] tracking-widest text-xs uppercase font-bold">Chapter I</span>
+                <h2 class="text-5xl font-serif">The Awakening</h2>
+                <p class="text-gray-400 leading-loose text-lg font-light">
+                    It starts with a whisper. The wind through the trees, the subtle shift of light across a frozen lake. We designed this collection not to be seen, but to be felt. Every texture tells a story of resilience.
+                </p>
+                <div class="h-px w-20 bg-[#d4af37]"></div>
+            </div>
+        </div>
+    </section>
+
+    <div class="parallax-section bg-2 h-[80vh]">
+        <div class="absolute inset-0 bg-black/40"></div>
+        <div class="content-card text-center relative z-10">
+            <h2 class="text-4xl mb-4 italic">"Nature does not hurry, yet everything is accomplished."</h2>
+            <p class="text-sm uppercase tracking-widest text-gray-300">— Lao Tzu</p>
+        </div>
+    </div>
+
+    <section class="min-h-screen bg-[#0f0f0f] flex items-center relative z-20">
+        <div class="container mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+            <div class="space-y-8 p-8 sticky top-32 text-right">
+                <span class="text-[#d4af37] tracking-widest text-xs uppercase font-bold">Chapter II</span>
+                <h2 class="text-5xl font-serif">The Ascent</h2>
+                <p class="text-gray-400 leading-loose text-lg font-light">
+                    Rising above the noise. The air gets thinner, the colors more vivid. Our premium materials are sourced from the highest altitudes, ensuring durability that defies the elements.
+                </p>
+                <div class="h-px w-20 bg-[#d4af37] ml-auto"></div>
+            </div>
+            <div>
+                <div class="h-[600px] bg-[url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80')] bg-cover bg-center grayscale hover:grayscale-0 transition-all duration-1000 ease-in-out"></div>
+            </div>
+        </div>
+    </section>
+
+    <div class="parallax-section bg-3">
+        <div class="absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent"></div>
+        <div class="z-10 text-center">
+            <h2 class="text-5xl md:text-7xl mb-8">Begin Your Journey</h2>
+            <button class="bg-transparent border border-white text-white px-10 py-4 hover:bg-white hover:text-black transition-all duration-500 tracking-[0.2em] uppercase text-sm">
+                View Lookbook
+            </button>
+        </div>
+        <footer class="absolute bottom-0 w-full p-8 border-t border-white/10 flex justify-between text-xs text-gray-500 uppercase tracking-wider">
+            <div>TransGPT Design System</div>
+            <div>2024 Edition</div>
+        </footer>
+    </div>
+
+</body>
+</html>

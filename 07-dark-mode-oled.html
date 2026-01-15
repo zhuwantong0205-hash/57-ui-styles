@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NIGHTVISION - OLED Dark Mode</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;500;700&family=Inter:wght@300;400;600&display=swap');
+
+        :root {
+            --neon-blue: #0ff;
+            --neon-purple: #b026ff;
+            --neon-green: #39ff14;
+        }
+
+        body {
+            background-color: #000000;
+            color: #ffffff;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .brand {
+            font-family: 'Rajdhani', sans-serif;
+            text-transform: uppercase;
+        }
+
+        .glow-text {
+            text-shadow: 0 0 10px rgba(0, 255, 255, 0.7), 0 0 20px rgba(0, 255, 255, 0.5);
+        }
+
+        .glow-purple {
+            text-shadow: 0 0 10px rgba(176, 38, 255, 0.7);
+        }
+
+        .glow-box {
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.2), inset 0 0 15px rgba(0, 255, 255, 0.1);
+            border: 1px solid rgba(0, 255, 255, 0.5);
+        }
+        
+        .glow-box:hover {
+            box-shadow: 0 0 25px rgba(0, 255, 255, 0.4), inset 0 0 10px rgba(0, 255, 255, 0.2);
+            border: 1px solid #0ff;
+        }
+
+        .btn-glow {
+            background: linear-gradient(90deg, transparent, rgba(0, 255, 255, 0.1), transparent);
+            border: 1px solid #0ff;
+            box-shadow: 0 0 10px rgba(0, 255, 255, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .btn-glow:hover {
+            background: rgba(0, 255, 255, 0.2);
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.6);
+            letter-spacing: 2px;
+        }
+
+        .bg-grid {
+            background-image: 
+                linear-gradient(rgba(20, 20, 20, 1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(20, 20, 20, 1) 1px, transparent 1px);
+            background-size: 40px 40px;
+            mask-image: radial-gradient(circle at center, black 40%, transparent 100%); 
+            -webkit-mask-image: radial-gradient(circle at center, black 40%, transparent 100%);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-[#0ff] selection:text-black">
+
+    <nav class="fixed w-full z-50 bg-black/80 backdrop-blur-md border-b border-gray-900">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex justify-between items-center">
+            <div class="brand text-3xl font-bold tracking-widest text-white glow-text">
+                NIGHT<span class="text-[#0ff]">VISION</span>
+            </div>
+            <div class="hidden md:flex gap-8 text-sm tracking-widest text-gray-400">
+                <a href="#" class="hover:text-[#0ff] hover:glow-text transition-colors">RADAR</a>
+                <a href="#" class="hover:text-[#0ff] hover:glow-text transition-colors">ANALYTICS</a>
+                <a href="#" class="hover:text-[#0ff] hover:glow-text transition-colors">SYSTEM</a>
+            </div>
+            <button class="btn-glow px-6 py-2 text-[#0ff] font-bold text-sm tracking-widest uppercase">
+                Initialize
+            </button>
+        </div>
+    </nav>
+
+    <header class="relative min-h-screen flex items-center justify-center pt-20">
+        <div class="absolute inset-0 bg-grid z-0 opacity-50"></div>
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[#0ff] rounded-full blur-[150px] opacity-5 z-0 animate-pulse"></div>
+
+        <div class="relative z-10 text-center max-w-4xl px-6">
+            <div class="inline-block mb-6 px-4 py-1 border border-gray-800 rounded-full bg-gray-900/50 backdrop-blur text-xs font-mono text-[#0ff] tracking-[0.2em]">
+                SYSTEM STATUS: OPTIMAL
+            </div>
+            <h1 class="text-6xl md:text-8xl font-bold mb-8 leading-tight">
+                SEE THE <br>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#0ff] to-[#b026ff] glow-text">UNSEEN</span>
+            </h1>
+            <p class="text-gray-400 text-lg md:text-xl max-w-2xl mx-auto mb-12 font-light leading-relaxed">
+                High-contrast developer tools for low-light environments. 
+                Optimized for OLED displays to save energy and reduce eye strain.
+            </p>
+            <div class="flex flex-col md:flex-row justify-center gap-6">
+                <button class="btn-glow px-10 py-4 text-[#0ff] font-bold text-lg tracking-widest uppercase">
+                    Start Scanning
+                </button>
+                <button class="px-10 py-4 text-gray-400 font-bold text-lg tracking-widest uppercase hover:text-white transition-colors border border-transparent hover:border-gray-700">
+                    Documentation
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <section class="py-32 bg-black relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="text-4xl md:text-5xl font-bold mb-20 text-center glow-purple">
+                <span class="border-b-2 border-[#b026ff] pb-2">CORE MODULES</span>
+            </h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="glow-box bg-black p-8 rounded-none transition-all duration-300 group">
+                    <div class="w-12 h-12 mb-6 text-[#0ff] group-hover:scale-110 transition-transform duration-300">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 text-white group-hover:text-[#0ff] transition-colors">Energy Efficient</h3>
+                    <p class="text-gray-500 font-light group-hover:text-gray-300 transition-colors">
+                        True black pixels turn off completely. Extend battery life by up to 40% on OLED panels.
+                    </p>
+                </div>
+
+                <div class="glow-box bg-black p-8 rounded-none transition-all duration-300 group border-purple-500/50" style="box-shadow: 0 0 15px rgba(176, 38, 255, 0.2), inset 0 0 15px rgba(176, 38, 255, 0.1);">
+                    <div class="w-12 h-12 mb-6 text-[#b026ff] group-hover:scale-110 transition-transform duration-300">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 text-white group-hover:text-[#b026ff] transition-colors">Focus Mode</h3>
+                    <p class="text-gray-500 font-light group-hover:text-gray-300 transition-colors">
+                        Zero distractions. High contrast interface designed for coding in absolute darkness.
+                    </p>
+                </div>
+
+                <div class="glow-box bg-black p-8 rounded-none transition-all duration-300 group">
+                    <div class="w-12 h-12 mb-6 text-[#39ff14] group-hover:scale-110 transition-transform duration-300">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4 text-white group-hover:text-[#39ff14] transition-colors">Secure Core</h3>
+                    <p class="text-gray-500 font-light group-hover:text-gray-300 transition-colors">
+                        Encrypted data streams visualized in real-time. Spot anomalies instantly.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 border-t border-gray-900 bg-black">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <h2 class="text-3xl md:text-5xl font-bold mb-8">
+                READY TO GO <span class="text-[#0ff] glow-text">DARK</span>?
+            </h2>
+            <div class="flex justify-center mb-12">
+                <div class="h-1 w-32 bg-gradient-to-r from-transparent via-[#0ff] to-transparent"></div>
+            </div>
+            <button class="btn-glow w-full md:w-auto px-16 py-6 text-xl text-[#0ff] font-bold tracking-[0.2em] uppercase">
+                Get Access Now
+            </button>
+        </div>
+    </section>
+
+    <footer class="bg-black border-t border-gray-900 py-12">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center opacity-50 hover:opacity-100 transition-opacity">
+            <div class="mb-4 md:mb-0">
+                <span class="font-bold tracking-widest text-[#0ff]">NIGHTVISION</span>
+                <span class="text-gray-600 ml-4">v2.0.4</span>
+            </div>
+            <div class="flex gap-8 text-sm text-gray-500 font-mono">
+                <a href="#" class="hover:text-white">TERMS</a>
+                <a href="#" class="hover:text-white">PRIVACY</a>
+                <a href="#" class="hover:text-white">CONTACT</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

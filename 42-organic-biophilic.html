@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gaia // Organic Design</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;400;500;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap');
+        
+        :root {
+            --moss-green: #3A5A40;
+            --sage: #A3B18A;
+            --cream: #DAD7CD;
+            --earth: #583101;
+            --sand: #F3F1E9;
+        }
+
+        body {
+            background-color: var(--sand);
+            color: var(--earth);
+            font-family: 'DM Sans', sans-serif;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .serif {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .blob-shape {
+            position: absolute;
+            z-index: -1;
+            filter: blur(40px);
+            opacity: 0.6;
+        }
+
+        .organic-card {
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(10px);
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            box-shadow: 
+                0 10px 30px rgba(58, 90, 64, 0.05),
+                inset 0 0 20px rgba(255, 255, 255, 0.5);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .organic-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(58, 90, 64, 0.1);
+        }
+
+        .organic-btn {
+            background-color: var(--moss-green);
+            color: white;
+            border-radius: 50px;
+            padding: 12px 32px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .organic-btn:hover {
+            background-color: #2D4632;
+            transform: scale(1.02);
+            padding-right: 40px;
+        }
+        
+        .organic-btn::after {
+            content: '→';
+            position: absolute;
+            right: 20px;
+            opacity: 0;
+            transform: translateX(-10px);
+            transition: all 0.3s;
+        }
+
+        .organic-btn:hover::after {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .texture-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 50;
+        }
+
+        .leaf-mask {
+            mask-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M44.7,-76.4C58.9,-69.2,71.8,-59.1,81.6,-46.6C91.4,-34.1,98.1,-19.2,95.8,-5.3C93.5,8.6,82.2,21.5,70.9,32.3C59.6,43.1,48.3,51.8,36.5,58.8C24.7,65.8,12.4,71.1,-0.6,72.1C-13.6,73.1,-27.2,69.8,-39.6,63.1C-52,56.4,-63.2,46.3,-72.2,33.9C-81.2,21.5,-88,6.8,-86.6,-7.3C-85.2,-21.4,-75.6,-34.9,-64.1,-45.8C-52.6,-56.7,-39.2,-65,-25.9,-72.6C-12.6,-80.2,0.6,-87.1,13.8,-86.3C27,-85.5,53,-77,65.7,-68.8' fill='%23F2F2F2'/%3E%3C/svg%3E");
+            mask-size: contain;
+            mask-repeat: no-repeat;
+            mask-position: center;
+        }
+    </style>
+</head>
+<body class="antialiased">
+    <div class="texture-overlay"></div>
+
+    <!-- Background Blobs -->
+    <div class="blob-shape bg-[#A3B18A] w-96 h-96 rounded-full top-0 left-0 -translate-x-1/2 -translate-y-1/2"></div>
+    <div class="blob-shape bg-[#DAD7CD] w-[500px] h-[500px] rounded-full bottom-0 right-0 translate-x-1/3 translate-y-1/3"></div>
+
+    <!-- Nav -->
+    <nav class="container mx-auto px-6 py-8 flex justify-between items-center relative z-10">
+        <a href="#" class="text-3xl font-serif italic text-[#3A5A40]">gaia.</a>
+        <div class="hidden md:flex gap-10 text-[#583101]">
+            <a href="#" class="hover:text-[#3A5A40] transition">Retreats</a>
+            <a href="#" class="hover:text-[#3A5A40] transition">Philosophy</a>
+            <a href="#" class="hover:text-[#3A5A40] transition">Shop</a>
+        </div>
+        <button class="border border-[#3A5A40] text-[#3A5A40] px-6 py-2 rounded-full hover:bg-[#3A5A40] hover:text-white transition duration-300">
+            Book Session
+        </button>
+    </nav>
+
+    <!-- Hero -->
+    <main class="container mx-auto px-6 py-12 md:py-24 relative z-10">
+        <div class="flex flex-col md:flex-row items-center gap-16">
+            <div class="md:w-1/2 space-y-8">
+                <span class="text-[#3A5A40] uppercase tracking-widest text-sm font-bold bg-[#DAD7CD]/30 px-4 py-2 rounded-full">Reconnect with Nature</span>
+                <h1 class="text-6xl md:text-7xl leading-tight text-[#2D3328]">
+                    Breathe in the <br>
+                    <span class="italic text-[#3A5A40]">quiet moments.</span>
+                </h1>
+                <p class="text-lg text-gray-600 leading-relaxed max-w-md">
+                    We design sustainable sanctuaries that blur the line between indoor comfort and outdoor freedom. Find your balance again.
+                </p>
+                <div class="pt-4 flex gap-4">
+                    <button class="organic-btn shadow-lg shadow-[#3A5A40]/20">
+                        Start Journey
+                    </button>
+                    <button class="flex items-center gap-3 px-6 py-3 text-[#583101] hover:bg-white/50 rounded-full transition">
+                        <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center shadow-sm">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                        </div>
+                        Watch Film
+                    </button>
+                </div>
+            </div>
+
+            <!-- Organic Image Composition -->
+            <div class="md:w-1/2 relative">
+                <div class="absolute inset-0 bg-[#A3B18A] rounded-[200px] rotate-6 opacity-20 transform scale-90"></div>
+                <!-- Placeholder for Image -->
+                <div class="relative rounded-t-full rounded-b-[200px] overflow-hidden shadow-2xl h-[500px] w-full bg-[#E5E5E5]">
+                    <div class="w-full h-full bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80');"></div>
+                    
+                    <!-- Floating Card -->
+                    <div class="absolute bottom-10 left-10 right-10 organic-card p-6 flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-full bg-[#3A5A40] text-white flex items-center justify-center font-serif text-xl">
+                            98
+                        </div>
+                        <div>
+                            <h4 class="font-serif font-bold text-lg">Air Quality Index</h4>
+                            <p class="text-xs text-gray-600">Excellent breathing conditions</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Content Section -->
+    <section class="container mx-auto px-6 py-24">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl font-serif text-[#2D3328] mb-4">Mindful Architecture</h2>
+            <div class="w-20 h-1 bg-[#A3B18A] mx-auto rounded-full"></div>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8">
+            <div class="organic-card p-8 text-center hover:bg-white transition-colors">
+                <div class="w-16 h-16 bg-[#DAD7CD] rounded-2xl mx-auto mb-6 flex items-center justify-center text-[#3A5A40] rotate-3 hover:rotate-6 transition-transform">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.69l5.74 5.88-.66 12.43H6.92l-.66-12.43z"/></svg>
+                </div>
+                <h3 class="text-xl font-serif font-semibold mb-3">Eco Materials</h3>
+                <p class="text-gray-600 text-sm leading-relaxed">
+                    Sourced from renewable forests and recycled substrates. Every texture tells a story of regeneration.
+                </p>
+            </div>
+
+            <div class="organic-card p-8 text-center hover:bg-white transition-colors">
+                <div class="w-16 h-16 bg-[#DAD7CD] rounded-2xl mx-auto mb-6 flex items-center justify-center text-[#3A5A40] -rotate-2 hover:-rotate-6 transition-transform">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+                </div>
+                <h3 class="text-xl font-serif font-semibold mb-3">Natural Light</h3>
+                <p class="text-gray-600 text-sm leading-relaxed">
+                    Designed to follow the circadian rhythm, bringing maximum daylight into your living spaces.
+                </p>
+            </div>
+
+            <div class="organic-card p-8 text-center hover:bg-white transition-colors">
+                <div class="w-16 h-16 bg-[#DAD7CD] rounded-2xl mx-auto mb-6 flex items-center justify-center text-[#3A5A40] rotate-1 hover:rotate-3 transition-transform">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 20l5-5 5 5"/><path d="M12 15V4"/></svg>
+                </div>
+                <h3 class="text-xl font-serif font-semibold mb-3">Living Air</h3>
+                <p class="text-gray-600 text-sm leading-relaxed">
+                    Integrated plant filtration systems that actively clean the air you breathe while you sleep.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-[#3A5A40] text-[#DAD7CD] py-16 relative overflow-hidden">
+        <!-- Decorative Circle -->
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-24 bg-[#F3F1E9] rounded-b-[50%]"></div>
+        
+        <div class="container mx-auto px-6 pt-12 flex flex-col items-center">
+            <h2 class="text-3xl font-serif italic mb-8">gaia.</h2>
+            <div class="flex gap-8 text-sm tracking-wide uppercase mb-12">
+                <a href="#" class="hover:text-white">Instagram</a>
+                <a href="#" class="hover:text-white">Pinterest</a>
+                <a href="#" class="hover:text-white">Journal</a>
+            </div>
+            <p class="text-xs opacity-60 font-sans">© 2024 Gaia Architecture. Designed with nature.</p>
+        </div>
+    </footer>
+</body>
+</html>

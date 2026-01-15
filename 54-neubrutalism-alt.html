@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neo-Brutalist Alt // Fresh Take</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #fff9f0;
+            font-family: 'Space Grotesk', sans-serif;
+            color: #000;
+        }
+
+        .hard-shadow {
+            box-shadow: 6px 6px 0px 0px #000;
+            border: 3px solid #000;
+            transition: all 0.2s ease;
+        }
+
+        .hard-shadow:hover {
+            box-shadow: 2px 2px 0px 0px #000;
+            transform: translate(4px, 4px);
+        }
+
+        .hard-shadow-sm {
+            box-shadow: 3px 3px 0px 0px #000;
+            border: 2px solid #000;
+        }
+        
+        .no-shadow-hover:hover {
+            box-shadow: none;
+            transform: translate(6px, 6px);
+        }
+
+        .marquee-container {
+            overflow: hidden;
+            white-space: nowrap;
+            background: #000;
+            color: #fff;
+            padding: 12px 0;
+            border-top: 3px solid #000;
+            border-bottom: 3px solid #000;
+        }
+
+        .marquee-content {
+            display: inline-block;
+            animation: marquee 20s linear infinite;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 1.2rem;
+        }
+
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .bg-mint { background-color: #76E0C2; }
+        .bg-lavender { background-color: #CBA6F7; }
+        .bg-hotpink { background-color: #FF7EB6; }
+        .bg-cream { background-color: #FDF6E3; }
+
+        .brutal-btn {
+            background-color: #CBA6F7;
+            color: #000;
+            font-weight: 700;
+            padding: 12px 24px;
+            text-transform: uppercase;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <nav class="flex justify-between items-center p-6 border-b-4 border-black bg-white">
+        <div class="text-2xl font-bold tracking-tighter italic">RAW_STUDIO™</div>
+        <div class="hidden md:flex gap-6">
+            <a href="#" class="hover:underline decoration-2 underline-offset-4 decoration-wavy decoration-purple-500">Work</a>
+            <a href="#" class="hover:underline decoration-2 underline-offset-4 decoration-wavy decoration-green-500">About</a>
+            <a href="#" class="hover:underline decoration-2 underline-offset-4 decoration-wavy decoration-pink-500">Contact</a>
+        </div>
+        <button class="brutal-btn hard-shadow-sm bg-mint hover:bg-white text-sm">
+            Let's Talk
+        </button>
+    </nav>
+
+    <div class="marquee-container">
+        <div class="marquee-content">
+            DESIGN WITHOUT APOLOGY — BREAK THE GRID — COLOR IS MANDATORY — SHADOWS ARE HARD — DESIGN WITHOUT APOLOGY — BREAK THE GRID — COLOR IS MANDATORY — SHADOWS ARE HARD —
+        </div>
+    </div>
+
+    <main class="flex-grow p-4 md:p-12">
+        <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-8">
+            
+            <div class="col-span-1 md:col-span-7 flex flex-col justify-center">
+                <div class="inline-block bg-hotpink border-2 border-black px-4 py-1 font-bold text-sm mb-6 w-max -rotate-2">
+                    FRESH DROP 2026
+                </div>
+                <h1 class="text-6xl md:text-8xl font-bold leading-none mb-8">
+                    MAKE IT<br>
+                    <span class="text-transparent" style="-webkit-text-stroke: 2px black;">POP</span> &<br>
+                    STAND OUT.
+                </h1>
+                <p class="text-xl md:text-2xl mb-8 leading-relaxed font-medium max-w-lg border-l-4 border-black pl-6">
+                    We don't do subtle. We build digital experiences that grab you by the collar and demand attention.
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <button class="brutal-btn hard-shadow bg-black text-white hover:bg-gray-800 text-lg">
+                        Start Project
+                    </button>
+                    <button class="brutal-btn hard-shadow bg-white hover:bg-gray-100 text-lg">
+                        View Portfolio
+                    </button>
+                </div>
+            </div>
+
+            <div class="col-span-1 md:col-span-5 relative min-h-[400px]">
+                <div class="absolute top-0 right-0 w-64 h-80 bg-mint hard-shadow z-10 rotate-3 flex items-center justify-center p-6">
+                    <div class="text-center">
+                        <div class="text-6xl mb-2">✦</div>
+                        <h3 class="text-2xl font-bold">Bold Strategy</h3>
+                    </div>
+                </div>
+                <div class="absolute top-24 right-24 w-64 h-80 bg-lavender hard-shadow z-20 -rotate-2 flex items-center justify-center p-6">
+                     <div class="text-center">
+                        <div class="text-6xl mb-2">✹</div>
+                        <h3 class="text-2xl font-bold">Loud Design</h3>
+                    </div>
+                </div>
+                <div class="absolute bottom-12 left-12 bg-white border-2 border-black p-4 z-30 hard-shadow-sm">
+                    <p class="font-bold">Trusted by 500+ rebels</p>
+                    <div class="flex -space-x-2 mt-2">
+                        <div class="w-8 h-8 rounded-full bg-red-400 border-2 border-black"></div>
+                        <div class="w-8 h-8 rounded-full bg-blue-400 border-2 border-black"></div>
+                        <div class="w-8 h-8 rounded-full bg-yellow-400 border-2 border-black"></div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <section class="mt-24 grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="bg-white p-8 hard-shadow hover:bg-yellow-200">
+                <h3 class="text-2xl font-bold mb-4 border-b-2 border-black pb-2 inline-block">01. Research</h3>
+                <p>We dig deep. We find the weird, the wonderful, and the user insights others miss.</p>
+            </div>
+            <div class="bg-white p-8 hard-shadow hover:bg-blue-200">
+                <h3 class="text-2xl font-bold mb-4 border-b-2 border-black pb-2 inline-block">02. Chaos</h3>
+                <p>We break things intentionally. Exploring the boundaries of what your brand can be.</p>
+            </div>
+            <div class="bg-white p-8 hard-shadow hover:bg-green-200">
+                <h3 class="text-2xl font-bold mb-4 border-b-2 border-black pb-2 inline-block">03. Order</h3>
+                <p>We bring it all back together into a cohesive, functional, but striking product.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-black text-white p-12 border-t-4 border-black mt-12">
+        <div class="flex flex-col md:flex-row justify-between items-start gap-8">
+            <div>
+                <h2 class="text-4xl font-bold mb-4">RAW_STUDIO™</h2>
+                <p class="max-w-xs text-gray-400">Not for the faint of heart. Designed in the future.</p>
+            </div>
+            <div class="grid grid-cols-2 gap-8">
+                <div>
+                    <h4 class="font-bold text-mint mb-4 uppercase">Socials</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="hover:text-mint">Twitter</a></li>
+                        <li><a href="#" class="hover:text-mint">Instagram</a></li>
+                        <li><a href="#" class="hover:text-mint">Dribbble</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-lavender mb-4 uppercase">Legal</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="hover:text-lavender">Privacy</a></li>
+                        <li><a href="#" class="hover:text-lavender">Terms</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

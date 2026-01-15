@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zero Interface Style</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap');
+
+        body {
+            font-family: 'Inter', sans-serif;
+            cursor: default;
+        }
+
+        .ambient-bg {
+            background: 
+                radial-gradient(circle at 15% 50%, rgba(200, 200, 255, 0.05), transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(255, 200, 200, 0.05), transparent 25%);
+            background-color: #FAFAFA;
+        }
+
+        ::-webkit-scrollbar {
+            width: 0px;
+            background: transparent;
+        }
+
+        .reveal-on-hover {
+            opacity: 0;
+            transform: translateY(10px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        .reveal-zone:hover .reveal-on-hover {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @keyframes breathe {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 0.6; transform: scale(1.05); }
+        }
+        .ai-pulse {
+            animation: breathe 4s ease-in-out infinite;
+        }
+
+        .editable-area {
+            caret-color: #000;
+        }
+        .editable-area:focus {
+            outline: none;
+        }
+
+        .hint-dot {
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background-color: #000;
+            opacity: 0.2;
+        }
+
+        .text-fade-in {
+            animation: fadeIn 1.2s ease forwards;
+            opacity: 0;
+        }
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body class="ambient-bg text-stone-800 min-h-screen flex flex-col selection:bg-stone-200">
+
+    <div class="fixed top-0 left-0 w-full h-16 flex justify-between items-center px-8 z-50 mix-blend-multiply reveal-zone">
+        <div class="opacity-40 text-sm tracking-widest uppercase hover:opacity-100 transition-opacity cursor-pointer">
+            Aura
+        </div>
+        <div class="flex gap-6 reveal-on-hover">
+            <a href="#" class="text-sm text-stone-500 hover:text-black transition-colors">Manifesto</a>
+            <a href="#" class="text-sm text-stone-500 hover:text-black transition-colors">Login</a>
+        </div>
+    </div>
+
+    <main class="flex-grow flex flex-col items-center justify-center relative w-full h-screen px-4">
+        
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-gradient-to-tr from-blue-100 to-purple-100 rounded-full blur-3xl opacity-50 ai-pulse -z-10 pointer-events-none"></div>
+
+        <div class="max-w-2xl w-full text-center space-y-12">
+            
+            <h1 class="text-4xl md:text-5xl font-light text-stone-900 leading-tight text-fade-in" style="animation-delay: 0.2s;">
+                Just start typing.<br>
+                <span class="opacity-40">The interface will follow.</span>
+            </h1>
+
+            <div class="relative group">
+                <div class="absolute inset-0 bg-white/50 backdrop-blur-sm rounded-2xl shadow-sm opacity-0 group-hover:opacity-100 transition-opacity duration-500 -z-10 transform scale-105"></div>
+                
+                <div class="bg-transparent border-none text-2xl md:text-3xl font-light text-stone-600 placeholder:text-stone-300 w-full text-center focus:outline-none p-4" contenteditable="true" spellcheck="false">
+                    What would you like to create today?
+                </div>
+                
+                <div class="absolute top-full left-0 w-full flex justify-center mt-8 gap-4 opacity-0 focus-within:opacity-100 group-hover:opacity-100 transition-all duration-500 transform translate-y-4 group-hover:translate-y-0">
+                    <button class="flex items-center gap-2 px-4 py-2 bg-stone-900 text-white text-sm rounded-full hover:bg-black transition-colors shadow-lg hover:shadow-xl">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"></path></svg>
+                        <span>Speak</span>
+                    </button>
+                    <button class="flex items-center gap-2 px-4 py-2 bg-white text-stone-900 border border-stone-200 text-sm rounded-full hover:bg-stone-50 transition-colors shadow-sm">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                        <span>Upload Context</span>
+                    </button>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="absolute bottom-12 text-center reveal-zone">
+            <div class="flex flex-col items-center gap-2 cursor-pointer opacity-30 hover:opacity-100 transition-opacity duration-500">
+                <span class="text-xs uppercase tracking-widest">Scroll to explore</span>
+                <div class="w-px h-8 bg-stone-400"></div>
+            </div>
+        </div>
+    </main>
+
+    <section class="min-h-[80vh] py-24 px-8 flex flex-col items-center justify-center bg-white/40 backdrop-blur-sm">
+        <div class="max-w-4xl w-full grid grid-cols-1 md:grid-cols-3 gap-16">
+            
+            <div class="group cursor-default">
+                <div class="h-1 w-8 bg-stone-200 mb-6 group-hover:bg-stone-900 group-hover:w-12 transition-all duration-500"></div>
+                <h3 class="text-xl font-light mb-2 text-stone-900">Anticipatory</h3>
+                <p class="text-stone-500 text-sm leading-relaxed opacity-50 group-hover:opacity-100 transition-opacity duration-500">
+                    The system learns your patterns. Controls appear only when your intent is clear, disappearing when the task is done.
+                </p>
+            </div>
+
+            <div class="group cursor-default">
+                <div class="h-1 w-8 bg-stone-200 mb-6 group-hover:bg-stone-900 group-hover:w-12 transition-all duration-500"></div>
+                <h3 class="text-xl font-light mb-2 text-stone-900">Natural Language</h3>
+                <p class="text-stone-500 text-sm leading-relaxed opacity-50 group-hover:opacity-100 transition-opacity duration-500">
+                    No menus. No dashboards. Just communicate with Aura as you would a colleague, via text or voice.
+                </p>
+            </div>
+
+            <div class="group cursor-default">
+                <div class="h-1 w-8 bg-stone-200 mb-6 group-hover:bg-stone-900 group-hover:w-12 transition-all duration-500"></div>
+                <h3 class="text-xl font-light mb-2 text-stone-900">Invisible Sync</h3>
+                <p class="text-stone-500 text-sm leading-relaxed opacity-50 group-hover:opacity-100 transition-opacity duration-500">
+                    Your workspace is everywhere. Start on phone, finish on wall display. The interface adapts to the device's capability.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <footer class="py-12 text-center text-xs text-stone-400 bg-white/40">
+        <div class="flex justify-center items-center gap-6 mb-4">
+            <span class="hint-dot"></span>
+            <span class="hint-dot"></span>
+            <span class="hint-dot"></span>
+        </div>
+        <p>&copy; 2030 Aura Intelligence. Designed for zero-friction.</p>
+    </footer>
+
+    <script>
+        const input = document.querySelector('[contenteditable]');
+        const placeholder = 'What would you like to create today?';
+
+        input.addEventListener('focus', function() {
+            if (this.innerText === placeholder) {
+                this.innerText = '';
+                this.classList.remove('text-stone-600');
+                this.classList.add('text-stone-900');
+            }
+        });
+
+        input.addEventListener('blur', function() {
+            if (this.innerText.trim() === '') {
+                this.innerText = placeholder;
+                this.classList.remove('text-stone-900');
+                this.classList.add('text-stone-600');
+            }
+        });
+    </script>
+</body>
+</html>

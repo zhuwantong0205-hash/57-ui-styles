@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Executive View - Oversight</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Mulish:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['Playfair Display', 'serif'],
+                        sans: ['Mulish', 'sans-serif'],
+                    },
+                    colors: {
+                        slate: {
+                            50: '#f8fafc',
+                            100: '#f1f5f9',
+                            800: '#1e293b',
+                            900: '#0f172a',
+                        },
+                        teal: {
+                            600: '#0d9488',
+                            900: '#134e4a',
+                        },
+                        rose: {
+                            500: '#f43f5e',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen">
+
+    <div class="flex h-screen overflow-hidden">
+        
+        <aside class="w-64 bg-white border-r border-slate-100 flex flex-col py-8 px-6 hidden md:flex">
+            <div class="mb-12">
+                <span class="font-serif text-2xl font-bold text-slate-900 tracking-tight">Oversight.</span>
+            </div>
+            
+            <nav class="space-y-2 flex-1">
+                <a href="#" class="flex items-center gap-3 px-4 py-3 bg-slate-50 text-slate-900 font-bold rounded-xl transition-colors">
+                    <svg class="w-5 h-5 text-slate-900" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path></svg>
+                    Summary
+                </a>
+                <a href="#" class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-slate-50 hover:text-slate-600 font-semibold rounded-xl transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    Financials
+                </a>
+                <a href="#" class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-slate-50 hover:text-slate-600 font-semibold rounded-xl transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                    Personnel
+                </a>
+            </nav>
+
+            <div class="flex items-center gap-3 px-4">
+                <div class="w-10 h-10 rounded-full bg-slate-900 text-white flex items-center justify-center font-serif font-bold text-lg">E</div>
+                <div>
+                    <div class="text-sm font-bold text-slate-900">Evelyn Vance</div>
+                    <div class="text-xs text-slate-400">CEO</div>
+                </div>
+            </div>
+        </aside>
+
+        <main class="flex-1 overflow-y-auto p-8 lg:p-12">
+            <header class="flex justify-between items-center mb-12">
+                <div>
+                    <h1 class="font-serif text-4xl text-slate-900 mb-2">Q3 Performance</h1>
+                    <p class="text-slate-400 font-light">Last updated today at 09:00 AM EST</p>
+                </div>
+                <button class="bg-white border border-slate-200 text-slate-600 px-6 py-2 rounded-full text-sm font-bold shadow-sm hover:shadow-md transition-shadow">
+                    Download Report PDF
+                </button>
+            </header>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+                
+                <div class="bg-white p-8 rounded-3xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-slate-100 flex flex-col justify-between h-64">
+                    <div class="flex justify-between items-start">
+                        <span class="text-slate-400 font-bold uppercase tracking-wider text-xs">Total Revenue</span>
+                        <div class="bg-teal-50 text-teal-900 px-3 py-1 rounded-full text-xs font-bold">+12.5%</div>
+                    </div>
+                    <div>
+                        <div class="font-serif text-5xl text-slate-900 mb-2">$4.2M</div>
+                        <div class="text-slate-400 text-sm">vs $3.8M projected</div>
+                    </div>
+                    <svg class="w-full h-12 text-teal-600 opacity-20" fill="none" stroke="currentColor" viewBox="0 0 100 20" preserveAspectRatio="none">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M0 15 Q 25 5, 50 10 T 100 2"></path>
+                    </svg>
+                </div>
+
+                <div class="bg-white p-8 rounded-3xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-slate-100 flex flex-col justify-between h-64">
+                    <div class="flex justify-between items-start">
+                        <span class="text-slate-400 font-bold uppercase tracking-wider text-xs">Customer Churn</span>
+                        <div class="bg-slate-100 text-slate-600 px-3 py-1 rounded-full text-xs font-bold">-0.4%</div>
+                    </div>
+                    <div>
+                        <div class="font-serif text-5xl text-slate-900 mb-2">1.2%</div>
+                        <div class="text-slate-400 text-sm">Best in class: < 2.0%</div>
+                    </div>
+                    <svg class="w-full h-12 text-slate-400 opacity-20" fill="none" stroke="currentColor" viewBox="0 0 100 20" preserveAspectRatio="none">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M0 5 Q 25 15, 50 12 T 100 18"></path>
+                    </svg>
+                </div>
+
+                <div class="bg-white p-8 rounded-3xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-slate-100 flex flex-col justify-between h-64">
+                    <div class="flex justify-between items-start">
+                        <span class="text-slate-400 font-bold uppercase tracking-wider text-xs">Burn Rate</span>
+                        <div class="bg-rose-50 text-rose-500 px-3 py-1 rounded-full text-xs font-bold">Alert</div>
+                    </div>
+                    <div>
+                        <div class="font-serif text-5xl text-slate-900 mb-2">$850k</div>
+                        <div class="text-slate-400 text-sm">Monthly operating cost</div>
+                    </div>
+                    <div class="w-full bg-slate-100 h-1.5 rounded-full mt-auto">
+                        <div class="bg-rose-500 h-1.5 rounded-full w-[85%]"></div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                
+                <div class="bg-white p-8 rounded-3xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-slate-100">
+                    <div class="flex justify-between items-end mb-8">
+                        <h3 class="font-serif text-2xl text-slate-900">Regional Growth</h3>
+                        <a href="#" class="text-teal-600 text-sm font-bold hover:underline">View Details</a>
+                    </div>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-center gap-6">
+                            <span class="w-16 font-bold text-slate-400 text-sm">NAMER</span>
+                            <div class="flex-1 h-3 bg-slate-50 rounded-full overflow-hidden">
+                                <div class="h-full bg-slate-900 w-[75%] rounded-full"></div>
+                            </div>
+                            <span class="font-bold text-slate-900 w-16 text-right">$2.1M</span>
+                        </div>
+                        <div class="flex items-center gap-6">
+                            <span class="w-16 font-bold text-slate-400 text-sm">EMEA</span>
+                            <div class="flex-1 h-3 bg-slate-50 rounded-full overflow-hidden">
+                                <div class="h-full bg-slate-300 w-[45%] rounded-full"></div>
+                            </div>
+                            <span class="font-bold text-slate-900 w-16 text-right">$1.2M</span>
+                        </div>
+                        <div class="flex items-center gap-6">
+                            <span class="w-16 font-bold text-slate-400 text-sm">APAC</span>
+                            <div class="flex-1 h-3 bg-slate-50 rounded-full overflow-hidden">
+                                <div class="h-full bg-slate-200 w-[30%] rounded-full"></div>
+                            </div>
+                            <span class="font-bold text-slate-900 w-16 text-right">$0.9M</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-8 rounded-3xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-slate-100">
+                     <div class="flex justify-between items-end mb-8">
+                        <h3 class="font-serif text-2xl text-slate-900">Key Initiatives</h3>
+                        <span class="text-slate-400 text-sm font-bold">Status</span>
+                    </div>
+
+                    <div class="space-y-6">
+                        <div class="flex items-start justify-between pb-6 border-b border-slate-50">
+                            <div>
+                                <h4 class="font-bold text-slate-900 mb-1">Project Apollo</h4>
+                                <p class="text-sm text-slate-400">AI-driven customer support integration</p>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <div class="w-2 h-2 rounded-full bg-teal-600"></div>
+                                <span class="text-sm font-bold text-slate-600">On Track</span>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start justify-between pb-6 border-b border-slate-50">
+                            <div>
+                                <h4 class="font-bold text-slate-900 mb-1">Market Expansion: Japan</h4>
+                                <p class="text-sm text-slate-400">Regulatory compliance review</p>
+                            </div>
+                             <div class="flex items-center gap-2">
+                                <div class="w-2 h-2 rounded-full bg-amber-400"></div>
+                                <span class="text-sm font-bold text-slate-600">Review</span>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start justify-between">
+                            <div>
+                                <h4 class="font-bold text-slate-900 mb-1">Q4 Hiring Plan</h4>
+                                <p class="text-sm text-slate-400">Engineering & Product leadership</p>
+                            </div>
+                             <div class="flex items-center gap-2">
+                                <div class="w-2 h-2 rounded-full bg-teal-600"></div>
+                                <span class="text-sm font-bold text-slate-600">Approved</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Storytelling - Origins</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Domine:wght@400;600;700&family=Karla:wght@300;400;500&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['Domine', 'serif'],
+                        sans: ['Karla', 'sans-serif'],
+                    },
+                    colors: {
+                        'coffee-900': '#3b2f2f',
+                        'coffee-800': '#4e3b31',
+                        'earth-500': '#8c7b75',
+                        'leaf-600': '#5d7557',
+                        'cream-100': '#fdfbf7',
+                        'cream-200': '#f0efe9',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .drop-cap:first-letter {
+            float: left;
+            font-size: 3.5rem;
+            line-height: 0.8;
+            font-weight: 700;
+            padding-right: 0.5rem;
+            color: #5d7557;
+        }
+        .chapter-line {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 1px;
+            background-color: #8c7b75;
+            transform: translateX(-50%);
+            z-index: 0;
+        }
+        @media (max-width: 768px) {
+            .chapter-line {
+                left: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body class="bg-cream-100 text-coffee-900 font-sans antialiased selection:bg-leaf-600 selection:text-white">
+
+    <nav class="fixed top-0 w-full z-50 bg-cream-100/90 backdrop-blur-sm border-b border-earth-500/20 py-4">
+        <div class="max-w-5xl mx-auto px-6 flex justify-between items-center">
+            <span class="font-serif font-bold text-xl tracking-tighter">ORIGINS.</span>
+            <button class="bg-coffee-900 text-cream-100 px-6 py-2 rounded-full text-xs font-bold uppercase tracking-widest hover:bg-leaf-600 transition-colors">
+                Start Your Journey
+            </button>
+        </div>
+    </nav>
+
+    <header class="min-h-screen flex items-center justify-center relative overflow-hidden">
+        <div class="absolute inset-0 z-0 opacity-10">
+            <svg class="w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="none">
+                <path d="M0 100 C 20 0 50 0 100 100 Z" fill="#5d7557" />
+            </svg>
+        </div>
+        <div class="max-w-3xl mx-auto px-6 text-center relative z-10 pt-20">
+            <p class="text-leaf-600 font-bold tracking-widest uppercase text-sm mb-6">Transparency Platform</p>
+            <h1 class="font-serif text-6xl md:text-8xl font-bold mb-8 text-coffee-900 leading-tight">
+                Every bean<br>has a story.
+            </h1>
+            <p class="text-xl md:text-2xl text-earth-500 font-serif italic mb-12">
+                We don't just track supply chains. We chronicle the journey from soil to cup, ensuring every hand is held accountable.
+            </p>
+            <div class="animate-bounce text-coffee-900 opacity-50">
+                <svg class="w-6 h-6 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
+            </div>
+        </div>
+    </header>
+
+    <main class="relative max-w-5xl mx-auto px-6 py-24">
+        <div class="chapter-line hidden md:block"></div>
+
+        <article class="relative mb-32 md:grid md:grid-cols-2 gap-24 items-center group">
+            <div class="hidden md:block absolute left-1/2 top-0 transform -translate-x-1/2 -translate-y-4 z-10">
+                <div class="w-8 h-8 rounded-full bg-cream-100 border-2 border-leaf-600 flex items-center justify-center font-bold text-xs text-leaf-600">1</div>
+            </div>
+            
+            <div class="text-right md:pr-12 space-y-6">
+                <span class="inline-block px-3 py-1 bg-leaf-600/10 text-leaf-600 rounded-full text-xs font-bold uppercase tracking-widest">Region: Ethiopia</span>
+                <h2 class="font-serif text-4xl font-bold">The Soil & The Seed</h2>
+                <div class="text-lg text-coffee-800 leading-relaxed drop-cap font-serif">
+                    It begins in the highlands of Yirgacheffe. The volcanic soil, rich and dark, cradles the Arabica seed. Our IoT sensors monitor soil moisture levels every 15 minutes, creating a permanent, immutable record of the growing conditions.
+                </div>
+                <p class="text-earth-500 italic">"The quality of the data matches the quality of the crop."</p>
+            </div>
+            
+            <div class="relative mt-8 md:mt-0 md:pl-12">
+                <div class="aspect-[4/5] bg-coffee-900 rounded-t-full rounded-b-lg overflow-hidden relative shadow-2xl transform group-hover:translate-y-2 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent z-10"></div>
+                    <div class="absolute bottom-0 left-0 p-8 z-20 text-white">
+                        <div class="text-xs uppercase tracking-widest mb-2 opacity-80">Data Point</div>
+                        <div class="text-3xl font-serif">pH 5.4</div>
+                        <div class="w-full bg-white/20 h-1 mt-4 rounded-full"><div class="bg-leaf-600 w-3/4 h-full rounded-full"></div></div>
+                    </div>
+                    
+                    <svg class="w-full h-full text-cream-200 opacity-20 absolute top-0 left-0" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C7.5 2 4 6.5 4 12s5 10 8 10 8-4.5 8-10S16.5 2 12 2zm0 18c-2.5 0-6-3.5-6-8s2.5-8 6-8 6 3.5 6 8-3.5 8-6 8z"/></svg>
+                </div>
+            </div>
+        </article>
+
+        <article class="relative mb-32 md:grid md:grid-cols-2 gap-24 items-center group">
+            <div class="hidden md:block absolute left-1/2 top-0 transform -translate-x-1/2 -translate-y-4 z-10">
+                <div class="w-8 h-8 rounded-full bg-cream-100 border-2 border-earth-500 flex items-center justify-center font-bold text-xs text-earth-500">2</div>
+            </div>
+
+            <div class="order-2 text-left md:pl-12 space-y-6">
+                 <span class="inline-block px-3 py-1 bg-earth-500/10 text-earth-500 rounded-full text-xs font-bold uppercase tracking-widest">Process: Washing</span>
+                <h2 class="font-serif text-4xl font-bold">The Transformation</h2>
+                <p class="text-lg text-coffee-800 leading-relaxed font-serif">
+                    Harvested cherries are pulped and fermented. This critical stage defines the flavor profile. Our blockchain ledger records the exact duration of fermentation, the water temperature, and the specific washing station ID.
+                </p>
+                <ul class="space-y-3 mt-4 text-sm font-bold text-coffee-900">
+                    <li class="flex items-center gap-3">
+                        <svg class="w-4 h-4 text-earth-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                        Verified Worker Wages
+                    </li>
+                    <li class="flex items-center gap-3">
+                        <svg class="w-4 h-4 text-earth-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                        Water Usage Metrics
+                    </li>
+                </ul>
+            </div>
+
+            <div class="order-1 relative mt-8 md:mt-0 md:pr-12">
+                <div class="aspect-square bg-cream-200 rounded-full overflow-hidden relative shadow-xl p-8 transform group-hover:-rotate-3 transition-transform duration-700">
+                    <div class="w-full h-full border border-dashed border-coffee-900/30 rounded-full flex items-center justify-center relative">
+                        <div class="absolute inset-0 animate-[spin_10s_linear_infinite]">
+                             <svg class="w-full h-full text-earth-500 opacity-10" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" stroke="currentColor" stroke-width="2" stroke-dasharray="5,5" fill="none"/></svg>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-4xl font-bold text-coffee-900 mb-1">48h</div>
+                            <div class="text-xs uppercase tracking-widest text-earth-500">Fermentation</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </article>
+
+        <article class="relative mb-32 md:grid md:grid-cols-2 gap-24 items-center group">
+            <div class="hidden md:block absolute left-1/2 top-0 transform -translate-x-1/2 -translate-y-4 z-10">
+                <div class="w-8 h-8 rounded-full bg-cream-100 border-2 border-coffee-900 flex items-center justify-center font-bold text-xs text-coffee-900">3</div>
+            </div>
+            
+            <div class="text-right md:pr-12 space-y-6">
+                <span class="inline-block px-3 py-1 bg-coffee-900/10 text-coffee-900 rounded-full text-xs font-bold uppercase tracking-widest">Logistics: Global</span>
+                <h2 class="font-serif text-4xl font-bold">The Voyage</h2>
+                <p class="text-lg text-coffee-800 leading-relaxed font-serif">
+                    Packed in GrainPro bags, the beans cross oceans. Every container is tracked via GPS. Humidity and temperature inside the container are logged every hour to ensure no spoilage occurs during transit.
+                </p>
+            </div>
+            
+            <div class="relative mt-8 md:mt-0 md:pl-12">
+                 <div class="bg-white p-6 rounded-lg shadow-lg border-l-4 border-coffee-900 relative">
+                     <div class="absolute -left-3 top-6 w-6 h-6 bg-coffee-900 rounded-full flex items-center justify-center">
+                         <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                     </div>
+                     <div class="ml-4 space-y-4">
+                         <div class="flex justify-between items-center border-b border-gray-100 pb-2">
+                             <span class="text-xs text-gray-400 uppercase">Departure</span>
+                             <span class="font-bold">Djibouti Port</span>
+                         </div>
+                         <div class="flex justify-between items-center border-b border-gray-100 pb-2">
+                             <span class="text-xs text-gray-400 uppercase">Arrival</span>
+                             <span class="font-bold">Rotterdam</span>
+                         </div>
+                         <div class="pt-2">
+                             <div class="flex justify-between text-xs mb-1">
+                                 <span>Humidity</span>
+                                 <span class="text-green-600 font-bold">Optimal</span>
+                             </div>
+                             <div class="w-full bg-gray-100 h-1.5 rounded-full"><div class="bg-green-600 w-1/2 h-full rounded-full"></div></div>
+                         </div>
+                     </div>
+                 </div>
+            </div>
+        </article>
+    </main>
+
+    <section class="bg-coffee-900 text-cream-100 py-32 text-center relative overflow-hidden">
+        <div class="max-w-2xl mx-auto px-6 relative z-10">
+            <h2 class="font-serif text-5xl font-bold mb-8">Ready to tell your story?</h2>
+            <p class="text-earth-500 mb-12 text-lg">Join 500+ ethical brands using Origins to bring transparency to their supply chain.</p>
+            <button class="bg-cream-100 text-coffee-900 px-10 py-5 rounded-full text-sm font-bold uppercase tracking-widest hover:bg-leaf-600 hover:text-white transition-all transform hover:scale-105 shadow-xl">
+                Request Platform Access
+            </button>
+        </div>
+        
+        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] border border-white/5 rounded-full"></div>
+        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] border border-white/5 rounded-full"></div>
+    </section>
+
+</body>
+</html>

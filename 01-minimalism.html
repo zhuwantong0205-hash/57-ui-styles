@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Architecture | Swiss Style Minimalism</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #ffffff;
+            color: #000000;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .swiss-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            border-bottom: 1px solid #000;
+        }
+
+        .swiss-col {
+            border-right: 1px solid #000;
+            padding: 2rem;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        
+        .swiss-col:last-child {
+            border-right: none;
+        }
+
+        .border-b-black {
+            border-bottom: 1px solid #000;
+        }
+
+        .border-t-black {
+            border-top: 1px solid #000;
+        }
+        
+        .accent-text {
+            color: #2b2b2b;
+        }
+
+        h1 {
+            font-size: 5rem;
+            line-height: 0.9;
+            letter-spacing: -0.04em;
+            font-weight: 500;
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            font-weight: 400;
+            letter-spacing: -0.02em;
+            margin-bottom: 1rem;
+        }
+
+        p {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: #333;
+            max-width: 30ch;
+        }
+
+        .btn-swiss {
+            display: inline-block;
+            border: 1px solid #000;
+            padding: 1rem 2rem;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 0.05em;
+            transition: all 0.2s ease;
+            background: #fff;
+            color: #000;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .btn-swiss:hover {
+            background: #000;
+            color: #fff;
+        }
+
+        .text-giant { font-size: 8vw; line-height: 0.8; }
+        .text-sub { font-size: 1.25rem; }
+        
+        .big-number {
+            font-size: 4rem;
+            font-weight: 300;
+            display: block;
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen">
+
+    <nav class="border-b-black py-6 px-8 flex justify-between items-center sticky top-0 bg-white z-50">
+        <div class="text-xl font-medium tracking-tight">FORM.OS</div>
+        <div class="hidden md:flex gap-12 text-sm uppercase tracking-wider">
+            <a href="#" class="hover:underline">Manifesto</a>
+            <a href="#" class="hover:underline">Structure</a>
+            <a href="#" class="hover:underline">Grid</a>
+        </div>
+        <a href="#" class="btn-swiss">Get Access</a>
+    </nav>
+
+    <main class="flex-grow">
+        <div class="swiss-grid h-[80vh]">
+            <div class="col-span-12 md:col-span-8 swiss-col justify-center border-r border-black">
+                <div class="h-full flex flex-col justify-between">
+                    <span class="text-xs uppercase tracking-[0.2em]">International Style // 2024</span>
+                    <h1 class="mt-8 mb-8">Systematic<br>Design<br>Intelligence.</h1>
+                    <div class="flex items-center gap-4">
+                        <a href="#" class="btn-swiss bg-black text-white hover:bg-white hover:text-black">Start Trial</a>
+                        <span class="text-sm ml-4">v.1.0.4</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-span-12 md:col-span-4 swiss-col bg-neutral-50 !p-0">
+                 <div class="w-full h-full relative overflow-hidden">
+                     <div class="absolute top-10 left-10 w-40 h-40 border border-black rounded-full"></div>
+                     <div class="absolute bottom-20 right-10 w-60 h-60 border border-black"></div>
+                     <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[1px] h-full bg-black rotate-45"></div>
+                 </div>
+            </div>
+        </div>
+
+        <div class="border-b-black">
+            <div class="grid grid-cols-1 md:grid-cols-3">
+                <div class="border-r border-black p-12 h-96 flex flex-col justify-between hover:bg-neutral-50 transition-colors">
+                    <span class="big-number">01</span>
+                    <div>
+                        <h2>Absolute Precision</h2>
+                        <p>Grid-based alignment for every component. Mathematical harmony in your workflow.</p>
+                    </div>
+                </div>
+
+                <div class="border-r border-black p-12 h-96 flex flex-col justify-between hover:bg-neutral-50 transition-colors">
+                    <span class="big-number">02</span>
+                    <div>
+                        <h2>Modular Scale</h2>
+                        <p>Typography that scales perfectly across viewports. Fibonacci sequence integration.</p>
+                    </div>
+                </div>
+
+                <div class="p-12 h-96 flex flex-col justify-between hover:bg-neutral-50 transition-colors">
+                    <span class="big-number">03</span>
+                    <div>
+                        <h2>Negative Space</h2>
+                        <p>Breathing room built into the core. Reduce cognitive load through absence.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="py-32 px-8 md:px-24 border-b-black">
+            <h3 class="text-3xl md:text-5xl leading-tight font-light max-w-4xl">
+                "Design is the method of putting form and content together. Design, just as art, has multiple definitions; there is no single definition."
+            </h3>
+            <p class="mt-8 text-sm uppercase tracking-widest">— Paul Rand (Inspired)</p>
+        </div>
+    </main>
+
+    <footer class="bg-black text-white p-12">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-12">
+            <div class="col-span-2">
+                <div class="text-2xl font-medium mb-6">FORM.OS</div>
+                <p class="text-neutral-400 max-w-sm">
+                    A digital tool for purists. Built for those who understand that less is actually more.
+                </p>
+            </div>
+            <div>
+                <ul class="space-y-4 text-sm">
+                    <li><a href="#" class="hover:text-neutral-400">Documentation</a></li>
+                    <li><a href="#" class="hover:text-neutral-400">API Reference</a></li>
+                    <li><a href="#" class="hover:text-neutral-400">Status</a></li>
+                </ul>
+            </div>
+            <div>
+                <ul class="space-y-4 text-sm">
+                    <li><a href="#" class="hover:text-neutral-400">Twitter / X</a></li>
+                    <li><a href="#" class="hover:text-neutral-400">GitHub</a></li>
+                    <li><a href="#" class="hover:text-neutral-400">Dribbble</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="mt-24 pt-8 border-t border-neutral-800 text-xs text-neutral-500 flex justify-between">
+            <span>© 2024 FORM.OS Inc.</span>
+            <span>Zurich / New York</span>
+        </div>
+    </footer>
+</body>
+</html>

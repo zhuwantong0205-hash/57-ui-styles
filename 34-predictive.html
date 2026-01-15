@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Predictive Analytics // Forecasting</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Manrope"', 'sans-serif'],
+                    },
+                    colors: {
+                        deep: '#0f0c29',
+                        night: '#302b63',
+                        royal: '#24243e',
+                        glass: 'rgba(255, 255, 255, 0.05)',
+                        'glass-border': 'rgba(255, 255, 255, 0.1)',
+                        accent: '#a855f7',
+                        'accent-light': '#d8b4fe',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            color: #fff;
+            min-height: 100vh;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .shimmer {
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+            background-size: 200% 100%;
+            animation: shimmer 3s infinite linear;
+        }
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8 font-sans selection:bg-accent selection:text-white">
+
+    <div class="max-w-7xl mx-auto">
+        <header class="flex justify-between items-center mb-10">
+            <div>
+                <h1 class="text-3xl font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-white to-gray-400">
+                    Prophet<span class="font-light text-accent-light">AI</span>
+                </h1>
+                <p class="text-sm text-gray-400 mt-1">Q4 Revenue Forecast Model</p>
+            </div>
+            <div class="glass-panel px-4 py-2 rounded-full flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-accent animate-pulse"></span>
+                <span class="text-xs font-semibold tracking-wide">LIVE INFERENCE</span>
+            </div>
+        </header>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            
+            <div class="lg:col-span-2 glass-panel rounded-2xl p-6 relative overflow-hidden">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-lg font-semibold">Revenue Projection</h2>
+                    <div class="flex gap-4 text-xs">
+                        <div class="flex items-center gap-2">
+                            <span class="w-3 h-1 bg-white opacity-50"></span> Historical
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="w-3 h-1 border-t border-dashed border-accent"></span> Predicted
+                        </div>
+                    </div>
+                </div>
+
+                <div class="h-64 relative w-full flex items-end">
+                    <svg class="absolute inset-0 w-full h-full" preserveAspectRatio="none" viewBox="0 0 100 100">
+                        <defs>
+                            <linearGradient id="glow" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#a855f7" stop-opacity="0.3" />
+                                <stop offset="100%" stop-color="#a855f7" stop-opacity="0" />
+                            </linearGradient>
+                        </defs>
+                        
+                        <path d="M0,80 Q25,70 50,60" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="0.5" />
+                        
+                        <path d="M50,60 Q75,40 100,20 L100,100 L50,100 Z" fill="url(#glow)" />
+
+                        <path d="M50,60 Q75,40 100,20" fill="none" stroke="#d8b4fe" stroke-width="0.8" stroke-dasharray="2,2" />
+
+                        <path d="M50,60 Q75,30 100,10 L100,30 Q75,50 50,60 Z" fill="rgba(168, 85, 247, 0.1)" />
+                    </svg>
+
+                    <div class="absolute left-1/2 bottom-0 w-px h-full border-l border-dashed border-white/20">
+                        <div class="absolute bottom-2 left-2 text-[10px] text-gray-400 uppercase tracking-wider">Today</div>
+                    </div>
+
+                    <div class="absolute top-[20%] right-[10%] bg-accent/20 border border-accent/50 p-2 rounded backdrop-blur-md">
+                        <div class="text-[10px] text-accent-light uppercase font-bold">Projected Peak</div>
+                        <div class="text-xl font-bold">$2.4M</div>
+                        <div class="text-[10px] text-white/60">± 4.2% Confidence</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass-panel rounded-2xl p-6 flex flex-col justify-between">
+                <div>
+                    <h2 class="text-lg font-semibold mb-4">Anomaly Detection</h2>
+                    <div class="space-y-3">
+                        <div class="bg-red-500/10 border border-red-500/20 p-3 rounded-lg flex gap-3 items-start">
+                            <svg class="w-5 h-5 text-red-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+                            <div>
+                                <div class="text-sm font-bold text-red-200">Churn Spike Detected</div>
+                                <div class="text-xs text-red-200/60 mt-1">High probability (89%) of 5% churn increase in Enterprise segment.</div>
+                            </div>
+                        </div>
+                        <div class="bg-white/5 p-3 rounded-lg flex gap-3 items-start border border-white/5">
+                             <svg class="w-5 h-5 text-green-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path></svg>
+                            <div>
+                                <div class="text-sm font-bold text-gray-200">Growth Opportunity</div>
+                                <div class="text-xs text-gray-400 mt-1">Mobile adoption trending 2x faster than predicted.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-6 pt-6 border-t border-white/10">
+                    <div class="text-xs text-gray-400 mb-2">Model Accuracy</div>
+                    <div class="w-full bg-white/10 h-1.5 rounded-full overflow-hidden">
+                        <div class="bg-gradient-to-r from-accent to-blue-500 w-[94%] h-full"></div>
+                    </div>
+                    <div class="flex justify-between mt-1 text-[10px] font-mono text-gray-400">
+                        <span>MAE: 0.04</span>
+                        <span>94.2%</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass-panel rounded-2xl p-6 relative overflow-hidden group">
+                <div class="absolute inset-0 shimmer opacity-20"></div>
+                <h3 class="text-xs text-gray-400 uppercase tracking-widest mb-2">Predicted CLTV</h3>
+                <div class="text-3xl font-bold mb-1">$4,290</div>
+                <div class="text-xs text-green-400 flex items-center gap-1">
+                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path></svg>
+                    +12% vs last quarter
+                </div>
+            </div>
+
+            <div class="glass-panel rounded-2xl p-6">
+                <h3 class="text-xs text-gray-400 uppercase tracking-widest mb-2">Next Best Action</h3>
+                <div class="text-sm font-semibold mb-2">Launch Retargeting Campaign</div>
+                <div class="text-xs text-gray-400">AI suggests targeting the "Indecisive" cohort to maximize Q4 close rate.</div>
+                <button class="mt-4 w-full py-2 bg-white/10 hover:bg-white/20 transition rounded border border-white/10 text-xs font-bold uppercase tracking-wide">
+                    Execute
+                </button>
+            </div>
+
+             <div class="glass-panel rounded-2xl p-6">
+                <h3 class="text-xs text-gray-400 uppercase tracking-widest mb-2">Sentiment Forecast</h3>
+                 <div class="flex items-end gap-2 h-12 mt-2">
+                    <div class="w-1/3 bg-green-500/20 h-[70%] rounded-t flex flex-col justify-end items-center pb-1 border-t border-green-500/50">
+                        <span class="text-[10px] text-green-300">Pos</span>
+                    </div>
+                    <div class="w-1/3 bg-yellow-500/20 h-[20%] rounded-t flex flex-col justify-end items-center pb-1 border-t border-yellow-500/50">
+                        <span class="text-[10px] text-yellow-300">Neu</span>
+                    </div>
+                    <div class="w-1/3 bg-red-500/20 h-[10%] rounded-t flex flex-col justify-end items-center pb-1 border-t border-red-500/50">
+                        <span class="text-[10px] text-red-300">Neg</span>
+                    </div>
+                 </div>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>

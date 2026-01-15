@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clarify - Accessible Document Reader</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Accessible Color Palette & Utilities */
+        :root {
+            --bg-page: #FFFFF0; /* Ivory/Cream for reduced glare */
+            --text-main: #101010; /* Almost black for high contrast */
+            --primary: #003366; /* Dark Blue - AAA Contrast on white */
+            --accent: #D81B60; /* Dark Pink - AAA Contrast on white */
+            --focus-ring: #FFD700; /* Gold */
+            --border-color: #000000;
+        }
+
+        body {
+            background-color: var(--bg-page);
+            color: var(--text-main);
+            font-family: 'Verdana', 'Segoe UI', sans-serif; /* Highly readable fonts */
+            line-height: 1.6;
+            font-size: 18px; /* Larger base font size */
+        }
+
+        /* Visible Focus States */
+        *:focus-visible {
+            outline: 4px solid var(--focus-ring);
+            outline-offset: 2px;
+            box-shadow: 0 0 0 6px #000;
+        }
+
+        /* Skip Link */
+        .skip-link {
+            position: absolute;
+            top: -100px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--primary);
+            color: white;
+            padding: 1rem 2rem;
+            z-index: 100;
+            font-weight: bold;
+            text-decoration: underline;
+            transition: top 0.2s;
+        }
+        
+        .skip-link:focus {
+            top: 1rem;
+        }
+
+        h1, h2, h3 {
+            line-height: 1.3;
+            letter-spacing: 0.02em;
+        }
+
+        /* Ensuring link visibility */
+        a {
+            text-decoration: underline;
+            text-decoration-thickness: 2px;
+            text-underline-offset: 4px;
+            color: var(--primary);
+        }
+        
+        a:hover {
+            text-decoration-thickness: 4px;
+            background-color: #e6f0ff;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+            border: 2px solid transparent;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .btn-primary:hover {
+            background-color: #002244;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <header role="banner" class="border-b-4 border-black bg-white">
+        <div class="max-w-6xl mx-auto px-6 py-6 flex flex-wrap justify-between items-center">
+            <div class="text-3xl font-bold tracking-tight text-[#003366]">
+                Clarify<span class="sr-only"> Home</span>
+            </div>
+            
+            <nav role="navigation" aria-label="Main navigation">
+                <ul class="flex flex-wrap gap-8 text-lg font-bold">
+                    <li><a href="#">Features</a></li>
+                    <li><a href="#">Pricing</a></li>
+                    <li><a href="#">Support</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main-content" role="main">
+        
+        <section class="py-20 px-6 bg-white border-b-2 border-gray-200" aria-label="Hero section">
+            <div class="max-w-4xl mx-auto text-center">
+                <h1 class="text-5xl md:text-6xl font-bold mb-8 text-[#003366]">
+                    Documents made readable for everyone.
+                </h1>
+                <p class="text-xl md:text-2xl mb-10 max-w-2xl mx-auto leading-relaxed">
+                    Clarify automatically formats PDFs and websites into WCAG AAA compliant text layouts. Stop squinting, start reading.
+                </p>
+                <div class="flex flex-col md:flex-row justify-center gap-6">
+                    <a href="#" class="btn-primary px-8 py-4 rounded-lg text-xl shadow-lg inline-block">
+                        Try Clarify for Free
+                    </a>
+                    <a href="#" class="px-8 py-4 rounded-lg text-xl border-4 border-[#003366] text-[#003366] font-bold hover:bg-[#f0f4f8] inline-block no-underline hover:underline">
+                        How it Works
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-20 px-6 bg-[#FFFFF0]" aria-label="Key features">
+            <div class="max-w-6xl mx-auto">
+                <h2 class="text-4xl font-bold mb-16 text-center text-black">Why Accessibility Matters</h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+                    <article class="bg-white p-8 border-2 border-black rounded-xl shadow-md">
+                        <div class="bg-[#003366] text-white w-14 h-14 flex items-center justify-center rounded-full mb-6 font-bold text-2xl" aria-hidden="true">
+                            Aa
+                        </div>
+                        <h3 class="text-2xl font-bold mb-4 text-[#003366]">Customizable Text</h3>
+                        <p class="text-lg">Adjust font size, line height, and contrast themes to match your specific vision needs.</p>
+                    </article>
+
+                    <article class="bg-white p-8 border-2 border-black rounded-xl shadow-md">
+                        <div class="bg-[#D81B60] text-white w-14 h-14 flex items-center justify-center rounded-full mb-6 font-bold text-2xl" aria-hidden="true">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+                            </svg>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-4 text-[#D81B60]">Screen Reader Ready</h3>
+                        <p class="text-lg">Semantic HTML structure ensures seamless navigation with NVDA, JAWS, and VoiceOver.</p>
+                    </article>
+
+                    <article class="bg-white p-8 border-2 border-black rounded-xl shadow-md">
+                        <div class="bg-[#003366] text-white w-14 h-14 flex items-center justify-center rounded-full mb-6 font-bold text-2xl" aria-hidden="true">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-4 text-[#003366]">WCAG AAA Compliance</h3>
+                        <p class="text-lg">We strictly adhere to the highest web content accessibility guidelines. 7:1 contrast guaranteed.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="py-20 px-6 bg-[#003366] text-white text-center" aria-label="Call to action">
+            <div class="max-w-3xl mx-auto">
+                <h2 class="text-4xl font-bold mb-8">Join the inclusive web.</h2>
+                <p class="text-xl mb-10 text-white/90">Experience content the way it was meant to be read. Clear, clean, and accessible.</p>
+                <form class="flex flex-col md:flex-row gap-4 justify-center max-w-lg mx-auto" action="#" method="POST">
+                    <label for="email" class="sr-only">Email Address</label>
+                    <input type="email" id="email" name="email" placeholder="Enter your email" required 
+                           class="px-6 py-4 rounded text-black text-lg border-2 border-white focus:border-[#FFD700] w-full">
+                    <button type="submit" class="bg-white text-[#003366] font-bold px-8 py-4 rounded text-lg border-2 border-white hover:bg-[#e6e6e6]">
+                        Sign Up
+                    </button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer role="contentinfo" class="bg-white border-t-4 border-black py-12">
+        <div class="max-w-6xl mx-auto px-6 text-center md:text-left grid md:grid-cols-2 gap-8">
+            <div>
+                <p class="text-xl font-bold text-[#003366] mb-4">Clarify</p>
+                <p class="text-lg">Building a web for everyone.</p>
+            </div>
+            <div class="md:text-right">
+                <ul class="inline-flex gap-6 text-lg font-bold">
+                    <li><a href="#">Accessibility Statement</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                </ul>
+                <p class="mt-4 text-base">&copy; 2026 Clarify Inc. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

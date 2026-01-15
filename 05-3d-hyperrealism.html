@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OMNI-X | 3D Hyperrealism Interface</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap');
+        
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: #0f172a;
+            color: #fff;
+            overflow-x: hidden;
+            perspective: 1000px;
+        }
+
+        .bg-depth {
+            background: radial-gradient(circle at 50% 0%, #1e293b 0%, #0f172a 100%);
+            background-image: 
+                radial-gradient(circle at 80% 20%, rgba(56, 189, 248, 0.15) 0%, transparent 25%),
+                radial-gradient(circle at 20% 80%, rgba(236, 72, 153, 0.15) 0%, transparent 25%);
+        }
+
+        .card-3d-container {
+            perspective: 1000px;
+        }
+
+        .card-3d {
+            background: linear-gradient(145deg, #1e293b, #0f172a);
+            border-radius: 20px;
+            box-shadow: 
+                0 20px 50px rgba(0,0,0,0.5),
+                0 10px 20px rgba(0,0,0,0.3),
+                inset 0 1px 0 rgba(255,255,255,0.1);
+            transform-style: preserve-3d;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+        }
+
+        .card-3d:hover {
+            transform: rotateX(5deg) rotateY(-5deg) translateY(-10px);
+            box-shadow: 
+                20px 30px 60px rgba(0,0,0,0.6),
+                0 15px 30px rgba(0,0,0,0.4),
+                inset 0 1px 0 rgba(255,255,255,0.2);
+        }
+
+        .btn-3d {
+            background: linear-gradient(to bottom, #38bdf8, #0ea5e9);
+            border: none;
+            border-radius: 12px;
+            padding: 16px 32px;
+            color: white;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 
+                0 10px 20px rgba(14, 165, 233, 0.4),
+                0 4px 0 #0284c7,
+                inset 0 1px 0 rgba(255,255,255,0.4);
+            transition: all 0.1s ease;
+            position: relative;
+            z-index: 10;
+        }
+
+        .btn-3d:active {
+            transform: translateY(4px);
+            box-shadow: 
+                0 5px 10px rgba(14, 165, 233, 0.4),
+                0 0 0 #0284c7,
+                inset 0 1px 0 rgba(255,255,255,0.4);
+        }
+
+        .btn-3d-secondary {
+            background: linear-gradient(to bottom, #334155, #1e293b);
+            box-shadow: 
+                0 10px 20px rgba(0,0,0,0.4),
+                0 4px 0 #0f172a,
+                inset 0 1px 0 rgba(255,255,255,0.1);
+        }
+        
+        .btn-3d-secondary:active {
+            box-shadow: 
+                0 5px 10px rgba(0,0,0,0.4),
+                0 0 0 #0f172a,
+                inset 0 1px 0 rgba(255,255,255,0.1);
+        }
+
+        .float-obj {
+            background: radial-gradient(circle at 30% 30%, #475569, #0f172a);
+            box-shadow: 
+                20px 20px 60px rgba(0,0,0,0.5),
+                inset -5px -5px 20px rgba(0,0,0,0.8),
+                inset 5px 5px 20px rgba(255,255,255,0.1);
+            border-radius: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            position: absolute;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(2deg); }
+        }
+
+        .text-gradient {
+            background: linear-gradient(to right, #ffffff 20%, #94a3b8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5));
+        }
+
+        .glass-overlay {
+            background: linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0.01));
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.1);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+    </style>
+</head>
+<body class="bg-depth min-h-screen flex flex-col">
+
+    <nav class="p-6 fixed w-full z-50 transition-all duration-300">
+        <div class="max-w-7xl mx-auto glass-overlay rounded-2xl px-6 py-4 flex justify-between items-center shadow-lg">
+            <div class="flex items-center gap-2">
+                <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-sky-400 to-blue-600 shadow-lg flex items-center justify-center border-t border-white/20">
+                    <div class="w-4 h-4 bg-white rounded-full shadow-inner"></div>
+                </div>
+                <span class="font-bold text-xl tracking-wide">OMNI-X</span>
+            </div>
+            <div class="hidden md:flex gap-8 text-sm font-semibold text-slate-300">
+                <a href="#" class="hover:text-white transition drop-shadow-md">Products</a>
+                <a href="#" class="hover:text-white transition drop-shadow-md">Ecosystem</a>
+                <a href="#" class="hover:text-white transition drop-shadow-md">Developers</a>
+            </div>
+            <button class="btn-3d text-sm !py-3 !px-6">Connect</button>
+        </div>
+    </nav>
+
+    <header class="flex-grow flex items-center justify-center pt-32 pb-20 px-6 relative overflow-hidden">
+        <div class="float-obj w-24 h-24 top-1/4 left-10 opacity-50 z-0"></div>
+        <div class="float-obj w-32 h-32 bottom-20 right-10 opacity-30 z-0" style="animation-delay: 2s"></div>
+        
+        <div class="max-w-7xl w-full grid md:grid-cols-2 gap-16 items-center relative z-10">
+            <div class="card-3d-container">
+                <h1 class="text-6xl md:text-8xl font-black mb-6 leading-none text-gradient transform translate-z-10">
+                    NEXT<br>LEVEL<br>REALITY
+                </h1>
+                <p class="text-lg text-slate-400 mb-10 max-w-md leading-relaxed drop-shadow-lg">
+                    Immersive spatial computing interfaces for the modern web. Depth, texture, and physics in your browser.
+                </p>
+                <div class="flex gap-6">
+                    <button class="btn-3d">Explore Space</button>
+                    <button class="btn-3d btn-3d-secondary">View Specs</button>
+                </div>
+            </div>
+
+            <div class="relative h-[600px] flex items-center justify-center card-3d-container">
+                <div class="card-3d w-full max-w-md h-[500px] flex flex-col p-6 z-20 border border-slate-700/50">
+                    <div class="absolute inset-0 bg-gradient-to-tr from-transparent via-white/5 to-transparent rounded-20 pointer-events-none"></div>
+                    
+                    <div class="flex justify-between items-center mb-8">
+                        <div class="h-3 w-20 bg-slate-700 rounded-full shadow-[inset_0_1px_3px_rgba(0,0,0,0.5)]"></div>
+                        <div class="flex gap-2">
+                             <div class="w-3 h-3 rounded-full bg-red-500 shadow-[0_0_8px_rgba(239,68,68,0.6)]"></div>
+                             <div class="w-3 h-3 rounded-full bg-yellow-500 shadow-[0_0_8px_rgba(234,179,8,0.6)]"></div>
+                             <div class="w-3 h-3 rounded-full bg-green-500 shadow-[0_0_8px_rgba(34,197,94,0.6)]"></div>
+                        </div>
+                    </div>
+
+                    <div class="flex-grow grid grid-cols-2 gap-4">
+                        <div class="bg-slate-800/50 rounded-xl p-4 shadow-[inset_0_2px_4px_rgba(0,0,0,0.5),0_1px_0_rgba(255,255,255,0.1)] flex flex-col justify-end group cursor-pointer hover:bg-slate-800 transition-colors">
+                            <div class="w-12 h-12 rounded-lg bg-gradient-to-br from-pink-500 to-rose-600 shadow-lg mb-4 transform group-hover:scale-110 transition-transform"></div>
+                            <div class="h-2 w-16 bg-slate-600 rounded mb-2"></div>
+                            <div class="h-2 w-10 bg-slate-700 rounded"></div>
+                        </div>
+                        <div class="bg-slate-800/50 rounded-xl p-4 shadow-[inset_0_2px_4px_rgba(0,0,0,0.5),0_1px_0_rgba(255,255,255,0.1)] flex flex-col justify-end group cursor-pointer hover:bg-slate-800 transition-colors">
+                            <div class="w-12 h-12 rounded-lg bg-gradient-to-br from-violet-500 to-purple-600 shadow-lg mb-4 transform group-hover:scale-110 transition-transform"></div>
+                            <div class="h-2 w-16 bg-slate-600 rounded mb-2"></div>
+                            <div class="h-2 w-10 bg-slate-700 rounded"></div>
+                        </div>
+                        <div class="col-span-2 bg-slate-800/50 rounded-xl p-4 shadow-[inset_0_2px_4px_rgba(0,0,0,0.5),0_1px_0_rgba(255,255,255,0.1)] relative overflow-hidden">
+                             <svg class="w-full h-full absolute bottom-0 left-0 opacity-50" preserveAspectRatio="none">
+                                 <path d="M0,80 C50,80 50,20 100,20 C150,20 150,60 200,60 C250,60 250,10 300,10 V100 H0 Z" fill="url(#grad1)" />
+                                 <defs>
+                                     <linearGradient id="grad1" x1="0%" y1="0%" x2="0%" y2="100%">
+                                     <stop offset="0%" style="stop-color:rgb(56,189,248);stop-opacity:1" />
+                                     <stop offset="100%" style="stop-color:rgb(56,189,248);stop-opacity:0" />
+                                     </linearGradient>
+                                 </defs>
+                             </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="absolute -right-10 top-20 w-24 h-24 rounded-2xl bg-gradient-to-br from-emerald-400 to-teal-600 shadow-[0_20px_40px_rgba(0,0,0,0.4)] z-30 flex items-center justify-center animate-bounce duration-[3000ms]">
+                    <span class="text-3xl font-bold">3D</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="py-20 bg-[#0b1120] relative">
+        <div class="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-slate-600 to-transparent opacity-50"></div>
+        
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-3 gap-8">
+            <div class="card-3d p-8 group">
+                <div class="w-16 h-16 rounded-full bg-[#0f172a] shadow-[inset_0_2px_4px_rgba(0,0,0,0.5),0_1px_0_rgba(255,255,255,0.1)] flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                    <svg class="w-8 h-8 text-sky-400 drop-shadow-[0_0_8px_rgba(56,189,248,0.8)]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path></svg>
+                </div>
+                <h3 class="text-xl font-bold mb-3 text-white">Spatial Audio</h3>
+                <p class="text-slate-400">Sound that moves with you. Hyper-realistic acoustic simulation.</p>
+            </div>
+
+            <div class="card-3d p-8 group">
+                 <div class="w-16 h-16 rounded-full bg-[#0f172a] shadow-[inset_0_2px_4px_rgba(0,0,0,0.5),0_1px_0_rgba(255,255,255,0.1)] flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                    <svg class="w-8 h-8 text-rose-400 drop-shadow-[0_0_8px_rgba(251,113,133,0.8)]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 10l-2 1m0 0l-2-1m2 1v2.5M20 7l-2 1m2-1l-2-1m2 1v2.5M14 4l-2-1-2 1M4 7l2-1M4 7l2 1M4 7v2.5M12 21l-2-1m2 1l2-1m-2 1v-2.5M6 18l-2-1v-2.5M18 18l2-1v-2.5"></path></svg>
+                </div>
+                <h3 class="text-xl font-bold mb-3 text-white">Physics Engine</h3>
+                <p class="text-slate-400">Real-time object interaction with mass, gravity, and collision.</p>
+            </div>
+
+            <div class="card-3d p-8 group">
+                 <div class="w-16 h-16 rounded-full bg-[#0f172a] shadow-[inset_0_2px_4px_rgba(0,0,0,0.5),0_1px_0_rgba(255,255,255,0.1)] flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                    <svg class="w-8 h-8 text-violet-400 drop-shadow-[0_0_8px_rgba(167,139,250,0.8)]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                </div>
+                <h3 class="text-xl font-bold mb-3 text-white">Zero Latency</h3>
+                <p class="text-slate-400">Direct neural interface processing for instant feedback loops.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-12 text-center text-slate-500 text-sm">
+        <p class="mb-4">Designed for the Metaverse.</p>
+        <p>&copy; 2024 OMNI-X Systems. All dimensions reserved.</p>
+    </footer>
+
+</body>
+</html>

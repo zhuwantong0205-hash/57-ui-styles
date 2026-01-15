@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BRUTE_FORCE | Brutalist Web Design</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap');
+        
+        :root {
+            --red: #FF0000;
+            --blue: #0000FF;
+            --yellow: #FFFF00;
+            --black: #000000;
+            --white: #FFFFFF;
+        }
+
+        body {
+            font-family: 'Courier New', Courier, monospace; 
+            background-color: var(--white);
+            color: var(--black);
+            overflow-x: hidden;
+        }
+
+        .font-mono-bold {
+            font-family: 'Space Mono', monospace;
+            font-weight: 700;
+        }
+
+        .b-border {
+            border: 4px solid var(--black);
+        }
+        
+        .b-border-t { border-top: 4px solid var(--black); }
+        .b-border-b { border-bottom: 4px solid var(--black); }
+        .b-border-r { border-right: 4px solid var(--black); }
+        .b-border-l { border-left: 4px solid var(--black); }
+
+        .hard-shadow {
+            box-shadow: 8px 8px 0px 0px var(--black);
+        }
+
+        .hard-shadow-hover:hover {
+            box-shadow: 4px 4px 0px 0px var(--black);
+            transform: translate(4px, 4px);
+        }
+
+        h1 {
+            font-size: clamp(3rem, 10vw, 8rem);
+            line-height: 0.85;
+            text-transform: uppercase;
+            font-weight: 900;
+            letter-spacing: -2px;
+        }
+
+        .marquee-container {
+            overflow: hidden;
+            white-space: nowrap;
+            background: var(--yellow);
+            border-bottom: 4px solid var(--black);
+            padding: 10px 0;
+        }
+
+        .marquee-content {
+            display: inline-block;
+            animation: marquee 10s linear infinite;
+            font-weight: 900;
+            font-size: 1.5rem;
+            text-transform: uppercase;
+        }
+
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .brutal-btn {
+            background: var(--blue);
+            color: var(--white);
+            padding: 1rem 2rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            border: 4px solid var(--black);
+            display: inline-block;
+            transition: none;
+            cursor: pointer;
+        }
+
+        .brutal-btn:hover {
+            background: var(--red);
+            color: var(--black);
+        }
+
+        .glitch-effect:hover {
+            animation: glitch 0.3s cubic-bezier(.25, .46, .45, .94) both infinite;
+            color: var(--red);
+        }
+
+        @keyframes glitch {
+            0% { transform: translate(0) }
+            20% { transform: translate(-2px, 2px) }
+            40% { transform: translate(-2px, -2px) }
+            60% { transform: translate(2px, 2px) }
+            80% { transform: translate(2px, -2px) }
+            100% { transform: translate(0) }
+        }
+
+        .layout-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            min-height: 80vh;
+        }
+
+        @media (max-width: 768px) {
+            .layout-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="marquee-container">
+        <div class="marquee-content">
+            WARNING: RAW DATA // NO COOKIES // NO TRACKING // PURE HTML // UGLY IS BEAUTIFUL // FUNCTION OVER FORM // WARNING: RAW DATA // NO COOKIES // NO TRACKING // PURE HTML // UGLY IS BEAUTIFUL // FUNCTION OVER FORM //
+        </div>
+    </div>
+
+    <nav class="flex justify-between items-stretch b-border-b bg-white sticky top-0 z-50">
+        <div class="p-4 md:p-6 text-2xl font-black bg-white flex items-center b-border-r">
+            BRUTE_FORCE_UI
+        </div>
+        <div class="hidden md:flex flex-grow">
+            <a href="#" class="flex-1 flex items-center justify-center border-r-4 border-black hover:bg-black hover:text-white font-bold uppercase transition-none">Docs</a>
+            <a href="#" class="flex-1 flex items-center justify-center border-r-4 border-black hover:bg-black hover:text-white font-bold uppercase transition-none">API</a>
+            <a href="#" class="flex-1 flex items-center justify-center hover:bg-red-600 hover:text-white font-bold uppercase bg-yellow-400 transition-none">Login</a>
+        </div>
+        <div class="md:hidden p-4 bg-black text-white font-bold uppercase">Menu</div>
+    </nav>
+
+    <header class="layout-grid b-border-b">
+        <div class="b-border-r bg-[#e0e0e0] p-8 flex flex-col justify-center relative overflow-hidden">
+             <div class="absolute top-0 left-0 w-full h-full opacity-10 pointer-events-none text-9xl font-black overflow-hidden break-words leading-[0.8]">
+                 DATA DATA DATA DATA DATA DATA
+             </div>
+             
+             <div class="relative z-10">
+                 <div class="bg-white b-border p-6 hard-shadow mb-8">
+                     <h2 class="font-bold text-xl mb-2 bg-black text-white inline-block px-2">STATUS:</h2>
+                     <p class="font-mono mt-2">> SYSTEM ONLINE</p>
+                     <p class="font-mono">> ENCRYPTION: OFF</p>
+                     <p class="font-mono">> VELOCITY: MAX</p>
+                 </div>
+                 
+                 <div class="bg-blue-600 b-border p-6 hard-shadow transform -rotate-2">
+                    <p class="text-white font-bold text-2xl uppercase text-center">
+                        WE BUILD THE <br>UGLIEST TOOLS <br>THAT WORK.
+                    </p>
+                 </div>
+             </div>
+        </div>
+
+        <div class="bg-white p-8 md:p-16 flex flex-col justify-center items-start">
+            <h1 class="mb-8 glitch-effect cursor-default">
+                BREAK<br>THE<br><span style="color: transparent; -webkit-text-stroke: 3px black;">GRID</span>.
+            </h1>
+            <p class="text-xl md:text-2xl font-bold mb-8 max-w-lg bg-yellow-300 inline-block px-2 border-2 border-black leading-relaxed">
+                Stop making things pretty. Start making things that destroy the competition. Pure HMTL power.
+            </p>
+            <div class="flex flex-col md:flex-row gap-4 w-full">
+                <button class="brutal-btn text-xl hard-shadow hard-shadow-hover">INITIALIZE</button>
+                <button class="brutal-btn bg-white text-black text-xl hard-shadow hard-shadow-hover">READ_MANUAL</button>
+            </div>
+        </div>
+    </header>
+
+    <section class="grid grid-cols-1 md:grid-cols-3 b-border-b">
+        <div class="p-8 b-border-r bg-red-600 text-white min-h-[400px] flex flex-col justify-between group hover:bg-black transition-none cursor-crosshair">
+            <div class="text-6xl font-black b-border border-white w-20 h-20 flex items-center justify-center bg-black group-hover:bg-red-600 group-hover:text-black">1</div>
+            <div>
+                <h3 class="text-4xl font-black uppercase mb-4 underline decoration-4 underline-offset-4">Raw Power</h3>
+                <p class="font-mono text-lg">No JS frameworks. No bloated libraries. Just raw DOM manipulation.</p>
+            </div>
+        </div>
+
+        <div class="p-8 b-border-r bg-white min-h-[400px] flex flex-col justify-between group hover:bg-blue-600 hover:text-white transition-none">
+            <div class="text-6xl font-black b-border w-20 h-20 flex items-center justify-center bg-yellow-400">2</div>
+            <div>
+                <h3 class="text-4xl font-black uppercase mb-4 underline decoration-4 underline-offset-4">High Contrast</h3>
+                <p class="font-mono text-lg font-bold">If it hurts your eyes, it's working. Accessibility via extreme visibility.</p>
+            </div>
+        </div>
+
+        <div class="p-8 bg-black text-white min-h-[400px] flex flex-col justify-between group hover:bg-yellow-400 hover:text-black transition-none">
+            <div class="text-6xl font-black b-border border-white w-20 h-20 flex items-center justify-center bg-blue-600 text-white">3</div>
+            <div>
+                <h3 class="text-4xl font-black uppercase mb-4 underline decoration-4 underline-offset-4">No Bullshit</h3>
+                <p class="font-mono text-lg">We don't sell dreams. We sell divs.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-yellow-400 p-8 md:p-16">
+        <div class="b-border bg-white p-8 md:p-12 hard-shadow relative">
+            <div class="absolute -top-6 -right-6 bg-red-600 text-white p-4 b-border font-bold uppercase transform rotate-12">
+                Join Cult
+            </div>
+            
+            <h2 class="text-4xl md:text-6xl font-black uppercase mb-8">Ready to deploy?</h2>
+            
+            <form class="flex flex-col gap-4">
+                <label class="font-bold text-xl uppercase bg-black text-white inline-block w-max px-2">Enter Email:</label>
+                <input type="text" class="b-border p-4 text-xl font-mono focus:bg-gray-200 outline-none rounded-none" placeholder="USER@LOCALHOST">
+                <button type="button" class="brutal-btn w-full md:w-auto text-center hard-shadow hard-shadow-hover">SUBMIT_DATA</button>
+            </form>
+
+            <div class="mt-12 pt-8 border-t-4 border-black flex flex-col md:flex-row justify-between font-mono font-bold text-sm uppercase">
+                <div>Brute_Force_UI © 1999-2024</div>
+                <div class="flex gap-4 mt-4 md:mt-0">
+                    <a href="#" class="underline hover:bg-black hover:text-white">Legal</a>
+                    <a href="#" class="underline hover:bg-black hover:text-white">Sitemap</a>
+                    <a href="#" class="underline hover:bg-black hover:text-white">Exit</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

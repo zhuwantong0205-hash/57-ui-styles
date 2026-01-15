@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SynthData - Retro-Futurism</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --neon-blue: #00f3ff;
+            --neon-pink: #ff00ff;
+            --neon-purple: #bc13fe;
+            --bg-dark: #050510;
+        }
+        
+        body {
+            background-color: var(--bg-dark);
+            color: #fff;
+            font-family: 'Share Tech Mono', monospace;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .brand-font {
+            font-family: 'Orbitron', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        body::after {
+            content: " ";
+            display: block;
+            position: fixed;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            right: 0;
+            background: linear-gradient(
+                to bottom,
+                rgba(18, 16, 16, 0) 50%,
+                rgba(0, 0, 0, 0.25) 50%
+            );
+            background-size: 100% 4px;
+            z-index: 999;
+            pointer-events: none;
+            opacity: 0.6;
+        }
+
+        @keyframes flicker {
+            0% { opacity: 0.97; }
+            5% { opacity: 0.95; }
+            10% { opacity: 0.9; }
+            15% { opacity: 0.95; }
+            20% { opacity: 0.99; }
+            100% { opacity: 0.98; }
+        }
+        .crt-flicker {
+            animation: flicker 0.15s infinite;
+        }
+
+        .neon-text-blue {
+            color: #fff;
+            text-shadow: 
+                0 0 5px #fff,
+                0 0 10px #fff,
+                0 0 20px var(--neon-blue),
+                0 0 30px var(--neon-blue),
+                0 0 40px var(--neon-blue);
+        }
+        
+        .neon-text-pink {
+            color: #fff;
+            text-shadow: 
+                0 0 5px #fff,
+                0 0 10px #fff,
+                0 0 20px var(--neon-pink),
+                0 0 30px var(--neon-pink),
+                0 0 40px var(--neon-pink);
+        }
+
+        .neon-box {
+            border: 2px solid var(--neon-blue);
+            box-shadow: 
+                0 0 5px var(--neon-blue),
+                inset 0 0 5px var(--neon-blue);
+            background: rgba(0, 243, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+        
+        .neon-box:hover {
+            box-shadow: 
+                0 0 15px var(--neon-blue),
+                inset 0 0 15px var(--neon-blue);
+            background: rgba(0, 243, 255, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .neon-btn {
+            background: transparent;
+            border: 2px solid var(--neon-pink);
+            color: var(--neon-pink);
+            text-shadow: 0 0 5px var(--neon-pink);
+            box-shadow: 0 0 10px var(--neon-pink), inset 0 0 5px var(--neon-pink);
+            transition: 0.2s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .neon-btn:hover {
+            background: var(--neon-pink);
+            color: white;
+            box-shadow: 0 0 20px var(--neon-pink), inset 0 0 10px var(--neon-pink);
+        }
+
+        .grid-bg {
+            background-image: 
+                linear-gradient(var(--neon-purple) 1px, transparent 1px),
+                linear-gradient(90deg, var(--neon-purple) 1px, transparent 1px);
+            background-size: 40px 40px;
+            background-position: center bottom;
+            opacity: 0.2;
+            transform: perspective(500px) rotateX(60deg);
+            height: 300px;
+            width: 100%;
+            position: absolute;
+            bottom: -50px;
+            left: 0;
+            z-index: -1;
+            mask-image: linear-gradient(to bottom, transparent, black);
+        }
+
+        .glitch-wrapper {
+            position: relative;
+        }
+    </style>
+</head>
+<body class="min-h-screen crt-flicker selection:bg-pink-500 selection:text-white">
+
+    <nav class="flex justify-between items-center p-6 max-w-7xl mx-auto border-b border-gray-800 relative z-10">
+        <div class="text-2xl font-bold neon-text-blue tracking-widest">SYNTH<span class="text-white">DATA</span></div>
+        <div class="hidden md:flex space-x-8 text-cyan-300">
+            <a href="#" class="hover:text-white hover:shadow-cyan-500 transition-colors">MODULES</a>
+            <a href="#" class="hover:text-white transition-colors">PRICING</a>
+            <a href="#" class="hover:text-white transition-colors">SYSTEM</a>
+        </div>
+        <button class="neon-btn px-6 py-2 uppercase font-bold text-sm tracking-wider">
+            Initialize
+        </button>
+    </nav>
+
+    <section class="relative pt-20 pb-32 overflow-hidden">
+        <div class="grid-bg"></div>
+        <div class="max-w-7xl mx-auto px-6 text-center relative z-10">
+            <div class="inline-block border border-cyan-500 text-cyan-400 px-4 py-1 mb-6 text-sm tracking-[0.2em] bg-black bg-opacity-50">
+                SYSTEM V.2.0 ONLINE
+            </div>
+            <h1 class="text-5xl md:text-8xl font-black mb-6 leading-tight">
+                <span class="block neon-text-pink mb-2">FUTURE</span>
+                <span class="block text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-600" style="-webkit-text-stroke: 1px cyan;">ANALYTICS</span>
+            </h1>
+            <p class="text-gray-400 text-lg md:text-xl max-w-2xl mx-auto mb-10 leading-relaxed font-light">
+                Process terabytes of data with our neural-net infused grid processors. 
+                Optimized for the cyberpunk reality of 2088.
+            </p>
+            <div class="flex flex-col md:flex-row justify-center gap-6">
+                <button class="bg-cyan-400 text-black border-2 border-cyan-400 px-8 py-4 text-lg font-bold uppercase hover:bg-white hover:border-white hover:shadow-[0_0_20px_rgba(0,255,255,0.8)] transition-all">
+                    Start Process
+                </button>
+                <button class="neon-btn px-8 py-4 text-lg font-bold uppercase">
+                    View Demo
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-[#0a0a1a] relative">
+        <div class="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-purple-600 to-transparent"></div>
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="text-3xl font-bold mb-16 text-center neon-text-blue">SYSTEM CAPABILITIES</h2>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="neon-box p-8 relative group">
+                    <div class="absolute top-0 right-0 p-2 opacity-50 text-xs text-cyan-500 border-l border-b border-cyan-900">01</div>
+                    <div class="w-12 h-12 mb-6 text-pink-500">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4 text-white">Hyper Speed</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        Data processing at light speed using quantum-entangled core processors. Zero latency guaranteed.
+                    </p>
+                </div>
+
+                <div class="neon-box p-8 relative group">
+                    <div class="absolute top-0 right-0 p-2 opacity-50 text-xs text-cyan-500 border-l border-b border-cyan-900">02</div>
+                    <div class="w-12 h-12 mb-6 text-cyan-400">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4 text-white">Encrypted Vault</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        Military-grade icebreakers won't scratch our 256-bit neural encryption algorithms.
+                    </p>
+                </div>
+
+                <div class="neon-box p-8 relative group">
+                    <div class="absolute top-0 right-0 p-2 opacity-50 text-xs text-cyan-500 border-l border-b border-cyan-900">03</div>
+                    <div class="w-12 h-12 mb-6 text-purple-500">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.384-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4 text-white">Neural Synthesis</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        AI that dreams. Our synthesis engine predicts market trends before they manifest in reality.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 px-6">
+        <div class="max-w-4xl mx-auto border border-gray-700 bg-black p-2 shadow-[0_0_30px_rgba(0,255,255,0.1)] rounded">
+            <div class="flex items-center gap-2 px-4 py-2 border-b border-gray-800 bg-[#111]">
+                <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                <span class="ml-4 text-xs text-gray-500 font-mono">root@synthdata:~</span>
+            </div>
+            <div class="p-8 font-mono text-sm md:text-base">
+                <div class="mb-4 text-gray-400">> initiating sequence...</div>
+                <div class="mb-4 text-gray-400">> connecting to mainframe... <span class="text-green-500">SUCCESS</span></div>
+                <div class="mb-8 text-white">
+                    Are you ready to upgrade your infrastructure?
+                    <br>
+                    The grid awaits your command.
+                </div>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <input type="email" placeholder="ENTER_EMAIL_ADDRESS" class="bg-gray-900 border border-cyan-800 text-cyan-400 px-4 py-3 w-full focus:outline-none focus:border-cyan-400 focus:shadow-[0_0_10px_cyan]">
+                    <button class="bg-cyan-600 hover:bg-cyan-500 text-black font-bold px-8 py-3 uppercase tracking-wider transition-colors">
+                        Execute
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="border-t border-gray-800 py-12 text-center relative z-10 bg-black">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-2xl font-bold neon-text-pink mb-6 tracking-widest">SYNTH<span class="text-white">DATA</span></div>
+            <div class="flex justify-center space-x-6 text-gray-500 text-sm mb-8 font-mono">
+                <a href="#" class="hover:text-cyan-400">PROTOCOLS</a>
+                <a href="#" class="hover:text-cyan-400">SECURITY</a>
+                <a href="#" class="hover:text-cyan-400">LEGAL</a>
+            </div>
+            <p class="text-gray-700 text-xs font-mono">
+                © 2088 SYNTHDATA CORP. ALL RIGHTS RESERVED. <br>
+                EST. NEO-TOKYO DIST. 9
+            </p>
+        </div>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CYBERPUNK // PROTOCOL 41</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700;900&display=swap');
+        
+        :root {
+            --neon-green: #00ff00;
+            --neon-pink: #ff00ff;
+            --neon-cyan: #00ffff;
+            --bg-dark: #050505;
+            --grid-color: rgba(0, 255, 255, 0.1);
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--neon-green);
+            font-family: 'Share Tech Mono', monospace;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Scanline Effect */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: linear-gradient(
+                to bottom,
+                rgba(255,255,255,0),
+                rgba(255,255,255,0) 50%,
+                rgba(0,0,0,0.2) 50%,
+                rgba(0,0,0,0.2)
+            );
+            background-size: 100% 4px;
+            z-index: 999;
+            pointer-events: none;
+            opacity: 0.6;
+        }
+
+        /* Grid Background */
+        .cyber-grid {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(var(--grid-color) 1px, transparent 1px),
+                linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+            background-size: 40px 40px;
+            transform: perspective(500px) rotateX(60deg) translateY(-100px) scale(2);
+            opacity: 0.2;
+            z-index: -1;
+            animation: grid-move 20s linear infinite;
+        }
+
+        @keyframes grid-move {
+            0% { background-position: 0 0; }
+            100% { background-position: 0 40px; }
+        }
+
+        .glitch-text {
+            position: relative;
+            color: var(--neon-cyan);
+            font-family: 'Orbitron', sans-serif;
+            text-shadow: 2px 2px var(--neon-pink);
+        }
+
+        .glitch-text::before,
+        .glitch-text::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: var(--bg-dark);
+        }
+
+        .glitch-text::before {
+            left: 2px;
+            text-shadow: -1px 0 var(--neon-pink);
+            clip: rect(24px, 550px, 90px, 0);
+            animation: glitch-anim-2 3s infinite linear alternate-reverse;
+        }
+
+        .glitch-text::after {
+            left: -2px;
+            text-shadow: -1px 0 var(--neon-green);
+            clip: rect(85px, 550px, 140px, 0);
+            animation: glitch-anim 2.5s infinite linear alternate-reverse;
+        }
+
+        @keyframes glitch-anim {
+            0% { clip: rect(10px, 9999px, 31px, 0); }
+            20% { clip: rect(65px, 9999px, 89px, 0); }
+            40% { clip: rect(23px, 9999px, 46px, 0); }
+            60% { clip: rect(8px, 9999px, 67px, 0); }
+            80% { clip: rect(90px, 9999px, 6px, 0); }
+            100% { clip: rect(14px, 9999px, 78px, 0); }
+        }
+
+        @keyframes glitch-anim-2 {
+            0% { clip: rect(65px, 9999px, 100px, 0); }
+            20% { clip: rect(10px, 9999px, 35px, 0); }
+            40% { clip: rect(95px, 9999px, 15px, 0); }
+            60% { clip: rect(40px, 9999px, 70px, 0); }
+            80% { clip: rect(5px, 9999px, 25px, 0); }
+            100% { clip: rect(80px, 9999px, 50px, 0); }
+        }
+
+        .cyber-btn {
+            background: transparent;
+            border: 1px solid var(--neon-cyan);
+            color: var(--neon-cyan);
+            text-transform: uppercase;
+            position: relative;
+            transition: all 0.3s;
+            clip-path: polygon(10% 0, 100% 0, 100% 70%, 90% 100%, 0 100%, 0 30%);
+        }
+
+        .cyber-btn:hover {
+            background: var(--neon-cyan);
+            color: var(--bg-dark);
+            box-shadow: 0 0 20px var(--neon-cyan);
+        }
+        
+        .cyber-card {
+            background: rgba(10, 10, 10, 0.9);
+            border: 1px solid #333;
+            border-left: 4px solid var(--neon-pink);
+            backdrop-filter: blur(5px);
+        }
+
+        .terminal-cursor::after {
+            content: '_';
+            animation: blink 1s step-end infinite;
+        }
+
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+    </style>
+</head>
+<body class="min-h-screen selection:bg-fuchsia-500 selection:text-white">
+
+    <div class="cyber-grid"></div>
+
+    <!-- Header -->
+    <header class="fixed w-full z-50 top-0 border-b border-gray-800 bg-black/80 backdrop-blur-sm">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="text-2xl font-bold tracking-widest flex items-center gap-2">
+                <span class="text-fuchsia-500">[</span>
+                <span class="glitch-text text-cyan-400" data-text="NEXUS">NEXUS</span>
+                <span class="text-fuchsia-500">]</span>
+            </div>
+            <nav class="hidden md:flex gap-8 text-sm uppercase tracking-widest text-gray-400">
+                <a href="#" class="hover:text-cyan-400 transition-colors">Data</a>
+                <a href="#" class="hover:text-cyan-400 transition-colors">Augments</a>
+                <a href="#" class="hover:text-cyan-400 transition-colors">Net</a>
+                <a href="#" class="text-fuchsia-500 animate-pulse">Login_</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <main class="container mx-auto px-6 pt-32 pb-20 relative z-10">
+        <div class="flex flex-col md:flex-row items-center gap-12">
+            <div class="md:w-1/2 space-y-8">
+                <div class="inline-block px-3 py-1 border border-green-500 text-green-500 text-xs tracking-widest mb-4">
+                    SYS.STATUS: ONLINE // V.2.0.77
+                </div>
+                <h1 class="text-6xl md:text-8xl font-black uppercase leading-none glitch-text mb-4" data-text="UPGRADE REALITY">
+                    UPGRADE<br>REALITY
+                </h1>
+                <p class="text-gray-400 text-lg md:text-xl max-w-lg leading-relaxed border-l-2 border-fuchsia-500 pl-4">
+                    Neural interfaces for the post-human era. Seamlessly integrate digital consciousness with biological substrate. No lag. No limits.
+                </p>
+                
+                <div class="flex flex-wrap gap-4 pt-4">
+                    <button class="cyber-btn px-8 py-4 font-bold tracking-widest">
+                        Initialize_Link
+                    </button>
+                    <button class="px-8 py-4 border border-gray-700 text-gray-400 hover:text-white hover:border-white transition-colors uppercase tracking-widest text-sm clip-path-polygon">
+                        View_Specs
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Graphic/Terminal Element -->
+            <div class="md:w-1/2 w-full">
+                <div class="relative group">
+                    <div class="absolute -inset-1 bg-gradient-to-r from-cyan-400 to-fuchsia-600 rounded-lg blur opacity-25 group-hover:opacity-75 transition duration-1000 group-hover:duration-200"></div>
+                    <div class="relative bg-black border border-gray-800 p-6 rounded-sm font-mono text-sm h-96 overflow-hidden">
+                        <div class="flex justify-between border-b border-gray-800 pb-2 mb-4">
+                            <span class="text-gray-500">root@nexus-sys:~</span>
+                            <div class="flex gap-2">
+                                <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                                <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                                <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                            </div>
+                        </div>
+                        <div class="space-y-2 text-green-500">
+                            <p>> connect --secure -p 8080</p>
+                            <p class="text-gray-400">Establishing encrypted tunnel...</p>
+                            <p class="text-gray-400">Handshake verified.</p>
+                            <p class="text-cyan-400">> load_module neural_net_v4</p>
+                            <p class="text-gray-400">[====================] 100%</p>
+                            <p class="text-yellow-400">WARNING: Synaptic surge detected.</p>
+                            <p>> bypass_safeties --force</p>
+                            <p class="text-red-500">Override authorized by user.</p>
+                            <p class="text-gray-400">Injecting code...</p>
+                            <p class="text-fuchsia-500">System Ready.</p>
+                            <p class="terminal-cursor">></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Features Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-32">
+            <div class="cyber-card p-8 hover:transform hover:-translate-y-2 transition-transform duration-300 group">
+                <div class="text-cyan-400 text-4xl mb-4 group-hover:animate-pulse">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+                </div>
+                <h3 class="text-xl font-bold mb-2 text-white font-orbitron">Stack Overflow</h3>
+                <p class="text-gray-500 text-sm">Direct memory injection with zero latency. Expand cognitive capacity by 400%.</p>
+            </div>
+            
+            <div class="cyber-card p-8 hover:transform hover:-translate-y-2 transition-transform duration-300 group" style="border-left-color: var(--neon-cyan)">
+                <div class="text-fuchsia-500 text-4xl mb-4 group-hover:animate-pulse">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                </div>
+                <h3 class="text-xl font-bold mb-2 text-white font-orbitron">Ghost Protocol</h3>
+                <p class="text-gray-500 text-sm">Untraceable digital footprint. Navigate the dark web without detection.</p>
+            </div>
+            
+            <div class="cyber-card p-8 hover:transform hover:-translate-y-2 transition-transform duration-300 group" style="border-left-color: var(--neon-green)">
+                <div class="text-green-400 text-4xl mb-4 group-hover:animate-pulse">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                </div>
+                <h3 class="text-xl font-bold mb-2 text-white font-orbitron">Overclock</h3>
+                <p class="text-gray-500 text-sm">Push physical reflexes beyond human limitations. Adrenaline synthesis.</p>
+            </div>
+        </div>
+
+        <!-- Stats Section -->
+        <div class="mt-32 border-t border-b border-gray-800 py-12 flex flex-wrap justify-between items-center text-center">
+            <div class="w-full md:w-1/4 mb-8 md:mb-0">
+                <div class="text-4xl font-black text-white mb-2">99.9%</div>
+                <div class="text-xs tracking-widest text-gray-500 uppercase">Uptime</div>
+            </div>
+            <div class="w-full md:w-1/4 mb-8 md:mb-0">
+                <div class="text-4xl font-black text-fuchsia-500 mb-2">50TB</div>
+                <div class="text-xs tracking-widest text-gray-500 uppercase">Data/Sec</div>
+            </div>
+            <div class="w-full md:w-1/4 mb-8 md:mb-0">
+                <div class="text-4xl font-black text-cyan-400 mb-2">0.02ms</div>
+                <div class="text-xs tracking-widest text-gray-500 uppercase">Latency</div>
+            </div>
+            <div class="w-full md:w-1/4">
+                <div class="text-4xl font-black text-green-500 mb-2">404</div>
+                <div class="text-xs tracking-widest text-gray-500 uppercase">Threats Neutralized</div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-black border-t border-gray-900 py-12 mt-20 relative z-10">
+        <div class="container mx-auto px-6 text-center">
+            <p class="text-gray-600 text-xs tracking-widest uppercase">
+                &copy; 2077 Nexus Corp. All rights reserved. <span class="text-fuchsia-500">Unlawful duplication is a terminal offense.</span>
+            </p>
+        </div>
+    </footer>
+</body>
+</html>

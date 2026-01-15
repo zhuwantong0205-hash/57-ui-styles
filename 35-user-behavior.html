@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Behavior // Funnels</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        'funnel-1': '#6366f1', 
+                        'funnel-2': '#8b5cf6', 
+                        'funnel-3': '#d946ef', 
+                        'funnel-4': '#ec4899', 
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 font-sans min-h-screen p-8 text-gray-800">
+
+    <div class="max-w-6xl mx-auto">
+        <header class="flex justify-between items-center mb-8">
+            <h1 class="text-2xl font-bold text-gray-900">Onboarding Flow Analysis</h1>
+            <div class="flex gap-2 bg-white p-1 rounded-lg border border-gray-200 shadow-sm">
+                <button class="px-4 py-1.5 bg-gray-100 text-xs font-bold rounded text-gray-900">Last 30 Days</button>
+                <button class="px-4 py-1.5 text-xs font-bold rounded text-gray-500 hover:bg-gray-50">Last Quarter</button>
+            </div>
+        </header>
+
+        <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-8 mb-8">
+            <h2 class="text-lg font-semibold mb-6">Conversion Funnel</h2>
+            
+            <div class="flex flex-col md:flex-row gap-4 items-stretch h-[400px]">
+                
+                <div class="flex-1 flex flex-col group relative">
+                    <div class="flex-1 bg-funnel-1/10 rounded-t-lg relative border-t-4 border-funnel-1 hover:bg-funnel-1/20 transition-colors flex items-end justify-center pb-4">
+                        <div class="text-center z-10">
+                            <div class="text-2xl font-bold text-funnel-1">100%</div>
+                            <div class="text-xs font-semibold uppercase text-gray-500 tracking-wider">Site Visit</div>
+                        </div>
+                    </div>
+                    <div class="h-12 border-t border-dashed border-gray-300 flex items-center justify-center">
+                        <span class="text-xs text-gray-400">42,503 Users</span>
+                    </div>
+                    <div class="absolute top-1/2 -right-4 z-20 hidden md:block text-gray-300">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                    </div>
+                </div>
+
+                <div class="flex-1 flex flex-col group relative mt-8 md:mt-0">
+                    <div class="flex-1 flex flex-col justify-end">
+                         <div class="h-[65%] bg-funnel-2/10 rounded-t-lg relative border-t-4 border-funnel-2 hover:bg-funnel-2/20 transition-colors flex items-end justify-center pb-4">
+                             <div class="text-center z-10">
+                                <div class="text-2xl font-bold text-funnel-2">65%</div>
+                                <div class="text-xs font-semibold uppercase text-gray-500 tracking-wider">Sign Up</div>
+                            </div>
+                         </div>
+                    </div>
+                    <div class="h-12 border-t border-dashed border-gray-300 flex items-center justify-center">
+                        <div class="text-center">
+                            <span class="text-xs text-gray-400 block">27,622 Users</span>
+                            <span class="text-[10px] text-red-400 font-bold block">35% Dropoff</span>
+                        </div>
+                    </div>
+                    <div class="absolute top-1/2 -right-4 z-20 hidden md:block text-gray-300">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                    </div>
+                </div>
+
+                <div class="flex-1 flex flex-col group relative mt-8 md:mt-0">
+                    <div class="flex-1 flex flex-col justify-end">
+                         <div class="h-[40%] bg-funnel-3/10 rounded-t-lg relative border-t-4 border-funnel-3 hover:bg-funnel-3/20 transition-colors flex items-end justify-center pb-4">
+                            <div class="text-center z-10">
+                                <div class="text-2xl font-bold text-funnel-3">40%</div>
+                                <div class="text-xs font-semibold uppercase text-gray-500 tracking-wider">Activated</div>
+                            </div>
+                         </div>
+                    </div>
+                    <div class="h-12 border-t border-dashed border-gray-300 flex items-center justify-center">
+                         <div class="text-center">
+                            <span class="text-xs text-gray-400 block">17,001 Users</span>
+                            <span class="text-[10px] text-red-400 font-bold block">25% Dropoff</span>
+                        </div>
+                    </div>
+                     <div class="absolute top-1/2 -right-4 z-20 hidden md:block text-gray-300">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                    </div>
+                </div>
+
+                <div class="flex-1 flex flex-col group relative mt-8 md:mt-0">
+                    <div class="flex-1 flex flex-col justify-end">
+                         <div class="h-[12%] bg-funnel-4/10 rounded-t-lg relative border-t-4 border-funnel-4 hover:bg-funnel-4/20 transition-colors flex items-end justify-center pb-4">
+                             <div class="text-center z-10 -mt-12 md:mt-0">
+                                <div class="text-2xl font-bold text-funnel-4">12%</div>
+                                <div class="text-xs font-semibold uppercase text-gray-500 tracking-wider">Paid</div>
+                            </div>
+                         </div>
+                    </div>
+                    <div class="h-12 border-t border-dashed border-gray-300 flex items-center justify-center">
+                         <div class="text-center">
+                            <span class="text-xs text-gray-400 block">5,100 Users</span>
+                             <span class="text-[10px] text-red-400 font-bold block">28% Dropoff</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
+                <h3 class="font-bold text-gray-900 mb-4">Retention Cohorts</h3>
+                <div class="overflow-x-auto">
+                    <div class="min-w-[400px] text-xs">
+                        <div class="flex mb-2">
+                            <div class="w-20 font-bold text-gray-400">Week</div>
+                            <div class="flex-1 grid grid-cols-6 gap-1 text-center font-bold text-gray-400">
+                                <div>W0</div><div>W1</div><div>W2</div><div>W3</div><div>W4</div><div>W5</div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex mb-1 items-center">
+                            <div class="w-20 font-medium text-gray-600">Nov 01</div>
+                            <div class="flex-1 grid grid-cols-6 gap-1 text-center text-white">
+                                <div class="bg-blue-600 py-1 rounded">100%</div>
+                                <div class="bg-blue-500 py-1 rounded">82%</div>
+                                <div class="bg-blue-400 py-1 rounded">75%</div>
+                                <div class="bg-blue-400 py-1 rounded">71%</div>
+                                <div class="bg-blue-300 py-1 rounded">68%</div>
+                                <div class="bg-blue-300 py-1 rounded">65%</div>
+                            </div>
+                        </div>
+                        <div class="flex mb-1 items-center">
+                            <div class="w-20 font-medium text-gray-600">Nov 08</div>
+                             <div class="flex-1 grid grid-cols-6 gap-1 text-center text-white">
+                                <div class="bg-blue-600 py-1 rounded">100%</div>
+                                <div class="bg-blue-500 py-1 rounded">78%</div>
+                                <div class="bg-blue-400 py-1 rounded">65%</div>
+                                <div class="bg-blue-300 py-1 rounded">60%</div>
+                                <div class="bg-blue-200 py-1 rounded text-blue-900">55%</div>
+                                <div class="bg-gray-100 py-1 rounded text-gray-300"></div>
+                            </div>
+                        </div>
+                         <div class="flex mb-1 items-center">
+                            <div class="w-20 font-medium text-gray-600">Nov 15</div>
+                             <div class="flex-1 grid grid-cols-6 gap-1 text-center text-white">
+                                <div class="bg-blue-600 py-1 rounded">100%</div>
+                                <div class="bg-blue-500 py-1 rounded">85%</div>
+                                <div class="bg-blue-400 py-1 rounded">79%</div>
+                                <div class="bg-blue-400 py-1 rounded">77%</div>
+                                <div class="bg-gray-100 py-1 rounded text-gray-300"></div>
+                                <div class="bg-gray-100 py-1 rounded text-gray-300"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-6">
+                <h3 class="font-bold text-gray-900 mb-4">User Journey Paths</h3>
+                <div class="space-y-4">
+                    <div class="flex items-center gap-3">
+                        <span class="text-xs font-bold text-gray-400 w-8">1</span>
+                        <div class="flex-1 bg-gray-50 p-2 rounded flex items-center gap-2 text-xs">
+                            <span class="bg-white px-2 py-1 rounded border shadow-sm">Home</span>
+                            <span class="text-gray-400">→</span>
+                            <span class="bg-white px-2 py-1 rounded border shadow-sm">Pricing</span>
+                            <span class="text-gray-400">→</span>
+                            <span class="bg-white px-2 py-1 rounded border shadow-sm">Sign Up</span>
+                        </div>
+                        <span class="text-xs font-bold text-green-600">42%</span>
+                    </div>
+
+                     <div class="flex items-center gap-3">
+                        <span class="text-xs font-bold text-gray-400 w-8">2</span>
+                        <div class="flex-1 bg-gray-50 p-2 rounded flex items-center gap-2 text-xs">
+                            <span class="bg-white px-2 py-1 rounded border shadow-sm">Blog</span>
+                            <span class="text-gray-400">→</span>
+                            <span class="bg-white px-2 py-1 rounded border shadow-sm">Home</span>
+                            <span class="text-gray-400">→</span>
+                            <span class="bg-white px-2 py-1 rounded border shadow-sm">Sign Up</span>
+                        </div>
+                        <span class="text-xs font-bold text-green-600">18%</span>
+                    </div>
+
+                     <div class="flex items-center gap-3">
+                        <span class="text-xs font-bold text-gray-400 w-8">3</span>
+                        <div class="flex-1 bg-gray-50 p-2 rounded flex items-center gap-2 text-xs">
+                            <span class="bg-white px-2 py-1 rounded border shadow-sm">Direct</span>
+                            <span class="text-gray-400">→</span>
+                            <span class="bg-white px-2 py-1 rounded border shadow-sm">Sign Up</span>
+                        </div>
+                        <span class="text-xs font-bold text-green-600">12%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>

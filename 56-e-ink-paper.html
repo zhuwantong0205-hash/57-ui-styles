@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Paper Reader // E-Ink</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink: #1a1a1a;
+            --paper: #fdfbf7;
+        }
+
+        body {
+            background-color: var(--paper);
+            color: var(--ink);
+            font-family: 'Crimson Text', serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .font-mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .paper-border {
+            border: 2px solid var(--ink);
+        }
+
+        .paper-btn {
+            border: 1px solid var(--ink);
+            background: transparent;
+            color: var(--ink);
+            transition: all 0.4s steps(2); 
+            /* Steps animation to simulate low refresh rate */
+        }
+
+        .paper-btn:hover {
+            background: var(--ink);
+            color: var(--paper);
+        }
+
+        .dither-bg {
+             background-image: url("data:image/svg+xml,%3Csvg width='4' height='4' viewBox='0 0 4 4' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 0h1v1H0zm2 2h1v1H2z' fill='%231a1a1a' fill-opacity='0.1'/%3E%3C/svg%3E");
+        }
+
+        .texture-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            opacity: 0.4;
+            z-index: 50;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        /* Simulate E-ink ghosting/flash on load */
+        @keyframes eink-flash {
+            0% { filter: invert(0); }
+            50% { filter: invert(1); }
+            100% { filter: invert(0); }
+        }
+        
+        .page-flash {
+            animation: eink-flash 0.6s ease-out;
+        }
+
+        ::selection {
+            background: var(--ink);
+            color: var(--paper);
+        }
+    </style>
+</head>
+<body class="min-h-screen p-6 md:p-12 flex flex-col items-center page-flash relative">
+    
+    <div class="texture-overlay mix-blend-multiply"></div>
+
+    <header class="w-full max-w-2xl flex justify-between items-end border-b-2 border-black pb-4 mb-12 relative z-10">
+        <div>
+            <h1 class="text-3xl md:text-5xl font-bold tracking-tight mb-1">The Daily Ink.</h1>
+            <p class="text-sm italic font-serif text-gray-600">Vol. 42 — Wednesday Edition</p>
+        </div>
+        <div class="text-right hidden sm:block">
+            <div class="font-mono text-xs border border-black px-2 py-1 inline-block mb-1">24°C</div>
+            <div class="font-mono text-xs">BATTERY 84%</div>
+        </div>
+    </header>
+
+    <main class="w-full max-w-2xl relative z-10">
+        
+        <article class="mb-16">
+            <div class="flex items-center gap-4 mb-6 font-mono text-xs uppercase tracking-widest border-t border-black pt-2">
+                <span>Tech</span>
+                <span class="flex-grow border-b border-black border-dotted h-2"></span>
+                <span>3 min read</span>
+            </div>
+            
+            <h2 class="text-4xl md:text-5xl leading-tight mb-6 font-semibold">
+                Slow Technology for a <br>Fast World
+            </h2>
+            
+            <div class="float-right ml-6 mb-4 w-40 h-40 dither-bg border border-black flex items-center justify-center p-2">
+                <div class="text-center font-mono text-[10px] leading-tight bg-white p-2 border border-black">
+                    FIG 1.<br>DITHERING<br>PATTERN<br>EXAMPLE
+                </div>
+            </div>
+
+            <p class="text-xl leading-relaxed mb-6">
+                In an era of high-refresh rate displays and constant notifications, there is a quiet revolution happening. 
+                Monochrome, matte, and intentionally slow. The return to digital paper suggests we are craving permanence in a transient world.
+            </p>
+            <p class="text-lg leading-relaxed mb-6 text-gray-800">
+                The stark contrast of #1A1A1A on #FDFBF7 isn't just an aesthetic choice; it's a physiological relief. 
+                By removing the blue light and the fluid animations, we remove the dopamine triggers. We are left with content. Pure, unadulterated information.
+            </p>
+
+            <button class="paper-btn px-6 py-2 font-mono text-sm uppercase tracking-wider mt-4">
+                Continue Reading
+            </button>
+        </article>
+
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-8 border-t-2 border-black pt-8">
+            <div class="border-r-0 md:border-r border-black pr-0 md:pr-8">
+                <span class="font-mono text-xs bg-black text-white px-1 mb-3 inline-block">MUST READ</span>
+                <h3 class="text-2xl font-bold mb-2">The Algorithm of Silence</h3>
+                <p class="italic text-gray-600 mb-4">Why silence is the new luxury.</p>
+                <a href="#" class="font-mono text-xs hover:underline decoration-1 underline-offset-2">READ →</a>
+            </div>
+            <div class="pl-0 md:pl-4">
+                <span class="font-mono text-xs border border-black px-1 mb-3 inline-block">OPINION</span>
+                <h3 class="text-2xl font-bold mb-2">Pixel Perfect</h3>
+                <p class="italic text-gray-600 mb-4">Design without color.</p>
+                <a href="#" class="font-mono text-xs hover:underline decoration-1 underline-offset-2">READ →</a>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="mt-auto py-12 text-center w-full max-w-2xl relative z-10">
+        <div class="w-full h-px bg-black mb-6"></div>
+        <div class="flex justify-between items-center font-mono text-xs">
+            <button class="hover:underline">PREV</button>
+            <span>PAGE 1 OF 12</span>
+            <button class="hover:underline">NEXT</button>
+        </div>
+    </footer>
+
+</body>
+</html>
